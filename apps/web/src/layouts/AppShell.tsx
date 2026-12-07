@@ -23,7 +23,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useWorkspaceStore } from "../stores/workspace";
 import { defaultCompanySettings, parseCompanySettings, products } from "../lib/productCatalog";
-import { Button, Badge, Avatar } from "@worksphere/ui";
+import { Button, Badge, Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
 
@@ -84,9 +84,23 @@ const sections = [
 export default function AppShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const [workspaceName, setWorkspaceName] = useState("Personal workspace");
   const [organizations, setOrganizations] = useState<Array<{ id: string; name: string }>>([]);
   const [workspaceError, setWorkspaceError] = useState("");
+  const [chatRooms, setChatRooms] = useState<ChatRoom[]>([
+    { id: "general", name: "General", type: "channel" as const, description: "Company-wide announcements", unreadCount: 0, lastMessage: "Welcome to WorkSphere Chat!", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "2", name: "Mike Ross", avatar: "MR", online: true }] },
+    { id: "product", name: "Product Team", type: "channel" as const, description: "Product development discussions", unreadCount: 2, lastMessage: "New feature specs posted", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "3", name: "Emily Watson", avatar: "EW", online: false }] },
+    { id: "engineering", name: "Engineering", type: "channel" as const, description: "Technical discussions", unreadCount: 0, lastMessage: "Deploy scheduled for Friday", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "4", name: "Alex Kim", avatar: "AK", online: true }] },
+    { id: "design", name: "Design Crew", type: "channel" as const, description: "UI/UX and branding", unreadCount: 1, lastMessage: "New design system ready", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "5", name: "Jordan Lee", avatar: "JL", online: true }] },
+    { id: "dm-sarah", name: "Sarah Chen", type: "direct" as const, description: "Direct message", unreadCount: 3, lastMessage: "Are you free for a quick call?", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }] },
+  ]);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    { id: "1", text: "Welcome to WorkSphere Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
+    { id: "2", text: "Hello team! This is our internal chat powered by WorkSphere.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
+    { id: "3", text: "Great to have this integrated directly in the workspace.", senderId: "2", senderName: "Mike Ross", senderAvatar: "MR", timestamp: "9:08 AM", type: "text" as const },
+  ]);
+  const currentUser = { id: "1", name: "Sarah Chen", avatar: "SC" };
   const organizationId = useWorkspaceStore((state) => state.organizationId);
   const setOrganizationId = useWorkspaceStore((state) => state.setOrganizationId);
   const settings = useWorkspaceStore((state) => state.settings);
@@ -192,6 +206,28 @@ export default function AppShell() {
     }),
   })).filter((section) => section.items.length > 0);
 
+  function handleSendMessage(text: string) {
+    if (!text.trim()) return;
+    const newMessage: ChatMessage = {
+      id: Date.now().toString(),
+      text,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderAvatar: currentUser.avatar,
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      type: "text",
+    };
+    setChatMessages((prev) => [...prev, newMessage]);
+    setChatRooms((prev) => prev.map((room) => {
+      if (room.id === activeChatRoomId) {
+        return { ...room, lastMessage: text, unreadCount: 0 };
+      }
+      return room;
+    }));
+  }
+
+  const activeChatRoomId = chatRooms.find((r) => r.id === "general")?.id || null;
+
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#111827]">
       {mobileOpen && (
@@ -279,6 +315,34 @@ export default function AppShell() {
         )}
         <div className="p-4 md:p-7"><Outlet /></div>
       </main>
+
+      {/* Floating Chat Button */}
+      <ChatButton onToggle={() => setIsChatOpen((v) => !v)} open={isChatOpen} />
+
+      {/* Chat Window */}
+      {isChatOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col lg:flex-row">
+          <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setIsChatOpen(false)} />
+          <div className="absolute inset-y-0 right-0 z-50 w-full lg:w-[600px] lg:relative lg:static bg-white shadow-large flex flex-col transition-all duration-300">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E7EB] bg-white">
+              <h2 className="text-sm font-semibold text-[#111827]">WorkSphere Chat</h2>
+              <button onClick={() => setIsChatOpen(false)} className="h-8 w-8 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] flex items-center justify-center">
+                <X size={18} />
+              </button>
+            </div>
+            <ChatWindow
+              rooms={chatRooms}
+              activeRoomId={activeChatRoomId}
+              messages={chatMessages}
+              currentUser={currentUser}
+              onSendMessage={handleSendMessage}
+              onSelectRoom={(id: string) => {
+                setChatRooms((prev) => prev.map((r) => r.id === id ? { ...r, unreadCount: 0 } : r));
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
