@@ -3,9 +3,10 @@ import { Check, Save, ShieldCheck } from "lucide-react";
 import { parseCompanySettings, plans, products, productsForPlan, type CompanySettings, type PlanId, type ProductId } from "../../lib/productCatalog";
 import { supabase } from "../../lib/supabase";
 import { useWorkspaceStore } from "../../stores/workspace";
+import { Card, Button, Input, Badge, Separator } from "@worksphere/ui";
 
 const weekdays = [["mon", "Mon"], ["tue", "Tue"], ["wed", "Wed"], ["thu", "Thu"], ["fri", "Fri"], ["sat", "Sat"], ["sun", "Sun"]] as const;
-const apiBase = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
 
 export default function CompanySettingsPage() {
   const organizationId = useWorkspaceStore((state) => state.organizationId);
@@ -30,8 +31,8 @@ export default function CompanySettingsPage() {
         if (sessionError) throw sessionError;
         const token = sessionData.session?.access_token;
         if (!token) throw new Error("Your session has expired. Sign in again to continue.");
-        const response = await fetch(`${apiBase}/organizations/settings`, {
-          headers: { Authorization: `Bearer ${token}`, "x-organization-id": organizationId }
+        const response = await fetch(`${API_BASE}/organizations/settings`, {
+          headers: { Authorization: `Bearer ${token}`, "x-organization-id": organizationId },
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error?.message ?? "Could not load company settings.");
@@ -55,7 +56,7 @@ export default function CompanySettingsPage() {
     setDraft((current) => ({
       ...current,
       plan,
-      products: productsForPlan(plan, current.products)
+      products: productsForPlan(plan, current.products),
     }));
   }
 
@@ -70,8 +71,8 @@ export default function CompanySettingsPage() {
         ...current,
         policies: {
           ...current.policies,
-          workWeek: selected ? current.policies.workWeek.filter((value) => value !== day) : [...current.policies.workWeek, day]
-        }
+          workWeek: selected ? current.policies.workWeek.filter((value) => value !== day) : [...current.policies.workWeek, day],
+        },
       };
     });
   }
@@ -94,10 +95,10 @@ export default function CompanySettingsPage() {
       if (sessionError) throw sessionError;
       const token = sessionData.session?.access_token;
       if (!token) throw new Error("Your session has expired. Sign in again to continue.");
-      const response = await fetch(`${apiBase}/organizations/settings`, {
+      const response = await fetch(`${API_BASE}/organizations/settings`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, "x-organization-id": organizationId },
-        body: JSON.stringify(draft)
+        body: JSON.stringify(draft),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error?.message ?? "Could not save company settings.");
@@ -112,41 +113,127 @@ export default function CompanySettingsPage() {
     }
   }
 
-  return <div>
-    <div className="mb-6"><p className="text-xs text-[#748077]">Company / Settings</p><h1 className="mt-1 text-2xl font-semibold text-[#2D4032]">Products &amp; policies</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[#748077]">Choose the WorkSphere products your team uses and keep your working practices in one clear place.</p></div>
-    {error && <p role="alert" className="mb-5 rounded-lg border border-[#F0D0C9] bg-[#FFF6F3] px-4 py-3 text-sm text-[#9A5145]">{error}</p>}
-    {notice && <p role="status" className="mb-5 rounded-lg border border-[#D6E4D4] bg-[#F0F6EF] px-4 py-3 text-sm text-[#426147]">{notice}</p>}
-    {loading ? <div className="grid min-h-64 place-items-center text-sm text-[#748077]">Loading company settings…</div> : <form onSubmit={save} className="space-y-5">
-      <section className="setup-section">
-        <div className="setup-section-heading"><span className="setup-step">01</span><div><h2>Plan</h2><p>Choose the plan that fits your company. Billing is not enabled in workspace setup.</p></div></div>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">{plans.map((plan) => <button key={plan.id} type="button" onClick={() => choosePlan(plan.id)} className={`setup-plan-card text-left ${draft.plan === plan.id ? "setup-plan-selected" : ""}`}>
-          <span className="flex items-center justify-between"><span className="font-semibold text-[#35483A]">{plan.name}</span><span className={`grid h-5 w-5 place-items-center rounded-full border ${draft.plan === plan.id ? "border-[#315B45] bg-[#315B45] text-white" : "border-[#CED8CC] text-transparent"}`}><Check size={12} /></span></span>
-          <span className="mt-3 block text-lg font-semibold text-[#263B2E]">{plan.price}<span className="ml-1 text-[10px] font-normal text-[#849087]">{plan.interval}</span></span><span className="mt-1 block text-xs text-[#78847A]">{plan.description}</span>
-        </button>)}</div>
-      </section>
-      <section className="setup-section">
-        <div className="setup-section-heading"><span className="setup-step">02</span><div><h2>Products</h2><p>Starter includes People and Operations. Other areas are available on Growth and Enterprise.</p></div></div>
-        <div className="mt-5 grid gap-2 sm:grid-cols-2">{products.map((product) => {
-          const available = draft.plan !== "starter" || product.id === "people" || product.id === "operations";
-          return <label key={product.id} className={`setup-product ${draft.products[product.id] ? "setup-product-active" : ""} ${!available ? "setup-product-locked" : ""}`}>
-            <input type="checkbox" checked={draft.products[product.id]} disabled={!available} onChange={() => toggleProduct(product.id)} />
-            <span className="min-w-0"><span className="block text-sm font-medium text-[#3D5142]">{product.name}{!available && <span className="ml-2 text-[10px] font-normal text-[#8A948B]">Growth plan</span>}</span><span className="mt-1 block text-xs leading-5 text-[#829087]">{product.description}</span></span>
-          </label>;
-        })}</div>
-      </section>
-      <section className="setup-section">
-        <div className="setup-section-heading"><span className="setup-step">03</span><div><h2>Company policies</h2><p>These are workspace settings, not legal or employment advice. Confirm they fit your local requirements.</p></div></div>
-        <div className="mt-5 grid gap-6 md:grid-cols-2">
-          <div><label className="auth-label" htmlFor="leave-days">Annual paid leave allowance</label><div className="flex items-center gap-3"><input id="leave-days" type="number" min={0} max={60} value={draft.policies.annualLeaveDays} onChange={(event) => setDraft((current) => ({ ...current, policies: { ...current.policies, annualLeaveDays: Number(event.target.value) } }))} className="auth-input max-w-[130px]" /><span className="text-sm text-[#748077]">days per year</span></div><p className="mt-1.5 text-[11px] leading-5 text-[#849087]">Stored as a policy reference; automatic leave accrual is not enabled yet.</p></div>
-          <fieldset><legend className="auth-label">Working days</legend><div className="flex flex-wrap gap-1.5">{weekdays.map(([day, label]) => <button key={day} type="button" aria-pressed={draft.policies.workWeek.includes(day)} onClick={() => toggleDay(day)} className={`rounded-lg border px-2.5 py-2 text-[11px] font-medium ${draft.policies.workWeek.includes(day) ? "border-[#B8CBB7] bg-[#EEF4EC] text-[#426147]" : "border-[#E3E8E1] bg-white text-[#839087]"}`}>{label}</button>)}</div></fieldset>
-        </div>
-        <p className="mt-4 text-[11px] leading-5 text-[#849087]">Working days are stored as company policy. Automatic calendar and leave-balance enforcement is not enabled yet.</p>
-        <div className="mt-5 space-y-3">
-          <label className="setup-toggle"><span><span className="block text-sm font-medium text-[#45574A]">Require manager approval for leave</span><span className="block text-xs text-[#839087]">Leave requests start as pending for review.</span></span><input type="checkbox" checked={draft.policies.requireManagerApproval} onChange={(event) => setDraft((current) => ({ ...current, policies: { ...current.policies, requireManagerApproval: event.target.checked } }))} /></label>
-          <label className="setup-toggle"><span><span className="block text-sm font-medium text-[#45574A]">Enable attendance check-in</span><span className="block text-xs text-[#839087]">Allow your team to record working hours.</span></span><input type="checkbox" checked={draft.policies.attendanceCheckIn} onChange={(event) => setDraft((current) => ({ ...current, policies: { ...current.policies, attendanceCheckIn: event.target.checked } }))} /></label>
-        </div>
-      </section>
-      <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-[#E5EAE2] pt-5 sm:flex-row"><p className="flex items-center gap-2 text-xs text-[#849087]"><ShieldCheck size={15} /> Only company admins can change these settings.</p><button disabled={saving || loading} className="public-button w-full justify-center sm:w-auto"><Save size={15} /> {saving ? "Saving…" : "Save changes"}</button></div>
-    </form>}
-  </div>;
+  return (
+    <div className="space-y-8">
+      <div>
+        <p className="text-xs font-medium tracking-wider text-[#9CA3AF] uppercase">Company / Settings</p>
+        <h1 className="mt-1 text-2xl font-semibold text-[#111827] tracking-tight">Products &amp; policies</h1>
+        <p className="mt-2 max-w-2xl text-sm text-[#6B7280] leading-relaxed">Choose the WorkSphere products your team uses and keep your working practices in one clear place.</p>
+      </div>
+
+      {error && <Card className="border-[#FCA5A5] bg-[#FEF2F2]"><p className="text-sm text-[#991B1B]">{error}</p></Card>}
+      {notice && <Card className="border-[#BBF7D0] bg-[#F0FDF4]"><p className="text-sm text-[#166334]">{notice}</p></Card>}
+
+      {loading ? (
+        <div className="h-64 flex items-center justify-center text-sm text-[#6B7280]">Loading company settings…</div>
+      ) : (
+        <form onSubmit={save} className="space-y-8">
+          <Card>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#F3F4F6] text-[#0F766E] font-bold text-sm">01</span>
+              <h2 className="text-lg font-semibold text-[#111827]">Plan</h2>
+            </div>
+            <p className="text-sm text-[#6B7280] mb-5">Choose the plan that fits your company. Billing is not enabled in workspace setup.</p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {plans.map((plan) => (
+                <button key={plan.id} type="button" onClick={() => choosePlan(plan.id)} className={`relative flex flex-col rounded-xl border p-5 text-left transition-colors ${draft.plan === plan.id ? "border-[#0F766E] bg-[#ECFDF5]" : "border-[#E5E7EB] bg-white hover:border-[#D1D5DB]"}`}>
+                  {draft.plan === plan.id && <Badge className="absolute top-3 left-3">Selected</Badge>}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-semibold text-[#111827]">{plan.name}</span>
+                    <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold ${draft.plan === plan.id ? "bg-[#0F766E] text-white" : "bg-[#F3F4F6] text-transparent border border-[#D1D5DB]"}`}>
+                      <Check size={12} />
+                    </div>
+                  </div>
+                  <span className="text-xl font-bold text-[#111827]">{plan.price}</span>
+                  <span className="text-xs text-[#9CA3AF]">{plan.interval}</span>
+                  <span className="mt-2 block text-sm text-[#6B7280] leading-relaxed">{plan.description}</span>
+                </button>
+              ))}
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#F3F4F6] text-[#0F766E] font-bold text-sm">02</span>
+              <h2 className="text-lg font-semibold text-[#111827]">Products</h2>
+            </div>
+            <p className="text-sm text-[#6B7280] mb-5">Starter includes People and Operations. Other areas are available on Growth and Enterprise.</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {products.map((product) => {
+                const available = draft.plan !== "starter" || product.id === "people" || product.id === "operations";
+                return (
+                  <label key={product.id} className={`flex items-center gap-3 rounded-lg border p-3 cursor-pointer transition-colors ${draft.products[product.id] ? "border-[#0F766E] bg-[#ECFDF5]" : "border-[#E5E7EB] bg-white hover:border-[#D1D5DB]"} ${!available ? "opacity-50 cursor-not-allowed" : ""}`}>
+                    <input type="checkbox" checked={draft.products[product.id]} disabled={!available} onChange={() => toggleProduct(product.id)} className="accent-[#0F766E]" />
+                    <div className="flex-1">
+                      <span className={`block text-sm font-medium text-[#111827] ${!available ? "text-[#6B7280]" : ""}`}>
+                        {product.name}
+                        {!available && <span className="ml-2 text-[10px] font-normal text-[#9CA3AF]">Growth plan</span>}
+                      </span>
+                      <span className="mt-1 block text-xs text-[#6B7280]">{product.description}</span>
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[#F3F4F6] text-[#0F766E] font-bold text-sm">03</span>
+              <h2 className="text-lg font-semibold text-[#111827]">Company policies</h2>
+            </div>
+            <p className="text-sm text-[#6B7280] mb-5">These are workspace settings, not legal or employment advice. Confirm they fit your local requirements.</p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-2">
+                <label className="text-xs font-medium text-[#111827]">Annual paid leave allowance</label>
+                <div className="flex items-center gap-3">
+                  <Input type="number" min={0} max={60} value={draft.policies.annualLeaveDays} onChange={(e) => setDraft((current) => ({ ...current, policies: { ...current.policies, annualLeaveDays: Number(e.target.value) } }))} className="max-w-[130px]" />
+                  <span className="text-sm text-[#6B7280]">days per year</span>
+                </div>
+                <p className="mt-1.5 text-[11px] text-[#9CA3AF]">Stored as a policy reference; automatic leave accrual is not enabled yet.</p>
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-medium text-[#111827]">Working days</label>
+                <div className="flex flex-wrap gap-1.5">
+                  {weekdays.map(([day, label]) => (
+                    <button key={day} type="button" aria-pressed={draft.policies.workWeek.includes(day)} onClick={() => toggleDay(day)} className={`rounded-lg px-3 py-1.5 text-[11px] font-medium transition-colors ${draft.policies.workWeek.includes(day) ? "border border-[#0F766E] bg-[#ECFDF5] text-[#0F766E]" : "border border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#D1D5DB]"}`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p className="mt-5 text-[11px] text-[#9CA3AF]">Working days are stored as company policy. Automatic calendar and leave-balance enforcement is not enabled yet.</p>
+            <div className="mt-5 space-y-3">
+              <label className="flex items-center gap-3 cursor-pointer select-none">
+                <input type="checkbox" checked={draft.policies.requireManagerApproval} onChange={(e) => setDraft((current) => ({ ...current, policies: { ...current.policies, requireManagerApproval: e.target.checked } }))} className="accent-[#0F766E]" />
+                <div>
+                  <span className="block text-sm font-medium text-[#111827]">Require manager approval for leave</span>
+                  <span className="block text-xs text-[#6B7280]">Leave requests start as pending for review.</span>
+                </div>
+              </label>
+              <label className="flex items-center gap-3 cursor-pointer select-none">
+                <input type="checkbox" checked={draft.policies.attendanceCheckIn} onChange={(e) => setDraft((current) => ({ ...current, policies: { ...current.policies, attendanceCheckIn: e.target.checked } }))} className="accent-[#0F766E]" />
+                <div>
+                  <span className="block text-sm font-medium text-[#111827]">Enable attendance check-in</span>
+                  <span className="block text-xs text-[#6B7280]">Allow your team to record working hours.</span>
+                </div>
+              </label>
+            </div>
+          </Card>
+
+          <Separator className="mb-2" />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-[#6B7280]">
+              <ShieldCheck size={14} className="text-[#0F766E]" />
+              <span>Only company admins can change these settings.</span>
+            </div>
+            <Button disabled={saving || loading} className="px-6">
+              <Save size={15} className="mr-2" /> {saving ? "Saving…" : "Save changes"}
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
 }
