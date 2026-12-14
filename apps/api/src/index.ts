@@ -17,7 +17,23 @@ import { z } from "zod";
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || origin === env.FRONTEND_URL) {
+        callback(null, true);
+        return;
+      }
+      // Vite picks the next free port when 5173 is taken during local development.
+      if (env.NODE_ENV === "development" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(null, false);
+    },
+    credentials: true
+  })
+);
 app.use(express.json({ limit: "1mb" }));
 app.use(pinoHttp());
 
@@ -125,7 +141,9 @@ app.get("/api/v1/employees", authenticate, organizationContext, requireOrganizat
     .order("name")
     .range((page - 1) * pageSize, page * pageSize - 1);
 
-  if (search) query = query.or(`name.ilike.%${search}%,email.ilike.%${search}%,employee_code.ilike.%${search}%`);
+  // Strip PostgREST filter metacharacters so user input cannot alter the or() filter syntax.
+  const safeSearch = search.replace(/[%_,()*"\\]/g, "").trim();
+  if (safeSearch) query = query.or(`name.ilike.%${safeSearch}%,email.ilike.%${safeSearch}%,employee_code.ilike.%${safeSearch}%`);
 
   const { data, count, error } = await query;
   if (error) {

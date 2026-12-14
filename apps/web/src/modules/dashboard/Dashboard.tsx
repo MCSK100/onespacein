@@ -14,48 +14,19 @@ import {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
 
+type MetricKey = "employees" | "openTasks" | "presentToday" | "meetings";
+
 interface MetricCard {
+  key: MetricKey;
   label: string;
-  value: string | number;
-  detail: string;
   Icon: React.ComponentType<{ size?: number; className?: string }>;
-  color: string;
-  bg: string;
 }
 
 const metricCards: MetricCard[] = [
-  {
-    label: "Employees",
-    value: "—",
-    detail: "Active organization members",
-    Icon: Users,
-    color: "text-[#0F766E]",
-    bg: "bg-[#ECFDF5]",
-  },
-  {
-    label: "Open tasks",
-    value: "—",
-    detail: "Across active projects",
-    Icon: Clock3,
-    color: "text-[#B45309]",
-    bg: "bg-[#FFFBEB]",
-  },
-  {
-    label: "Present today",
-    value: "—",
-    detail: "Attendance tracked",
-    Icon: CheckCircle2,
-    color: "text-[#16A34A]",
-    bg: "bg-[#F0FDF4]",
-  },
-  {
-    label: "Meetings",
-    value: "—",
-    detail: "Scheduled this week",
-    Icon: CalendarDays,
-    color: "text-[#374151]",
-    bg: "bg-[#F9FAFB]",
-  },
+  { key: "employees", label: "Employees", Icon: Users },
+  { key: "openTasks", label: "Open tasks", Icon: Clock3 },
+  { key: "presentToday", label: "Present today", Icon: CheckCircle2 },
+  { key: "meetings", label: "Meetings", Icon: CalendarDays },
 ];
 
 export default function Dashboard() {
@@ -67,7 +38,6 @@ export default function Dashboard() {
     meetings: "—",
   });
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
 
   const now = new Date();
   const greeting =
@@ -75,7 +45,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!supabase || !organizationId) {
-      setLoading(false);
       return;
     }
     let active = true;
@@ -107,8 +76,6 @@ export default function Dashboard() {
       } catch (loadError) {
         if (!active) return;
         setError(loadError instanceof Error ? loadError.message : "Could not load workspace overview");
-      } finally {
-        if (active) setLoading(false);
       }
     });
     return () => { active = false; };
@@ -138,22 +105,14 @@ export default function Dashboard() {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {metricCards.map((card) => {
-          const valueMap: Record<string, string | number> = {
-            employees: metrics.employees ?? "—",
-            openTasks: metrics.openTasks ?? "—",
-            presentToday: metrics.presentToday ?? "—",
-            meetings: metrics.meetings ?? "—",
-          };
-          return (
-            <StatCard
-              key={card.label}
-              value={valueMap[card.label] ?? "—"}
-              label={card.label}
-              icon={card.Icon}
-            />
-          );
-        })}
+        {metricCards.map((card) => (
+          <StatCard
+            key={card.key}
+            value={metrics[card.key] ?? "—"}
+            label={card.label}
+            icon={card.Icon}
+          />
+        ))}
       </div>
 
       <Separator />

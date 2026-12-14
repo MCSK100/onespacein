@@ -1,10 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { BriefcaseBusiness, Eye, EyeOff, ShieldCheck, Users } from "lucide-react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
-import { Card, Button, Input } from "@worksphere/ui";
+import { plans } from "../../lib/productCatalog";
 
 type AuthMode = "sign-in" | "sign-up" | "reset-password";
+
+const inputClass =
+  "w-full rounded-xl border border-[#111111]/15 bg-white px-4 py-3 text-[15px] text-[#111111] shadow-sm transition-colors focus:border-[#1A4BE0] focus:outline-none focus:ring-2 focus:ring-[#1A4BE0]/25";
 
 export default function AuthPage({ mode }: { mode: AuthMode }) {
   const navigate = useNavigate();
@@ -13,12 +16,14 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState(() => (location.state as { notice?: string } | null)?.notice ?? "");
   const [loading, setLoading] = useState(false);
 
   const selectedPlan = searchParams.get("plan");
+  const selectedPlanName = plans.find((plan) => plan.id === selectedPlan)?.name;
   const onboardingUrl = `/onboarding${selectedPlan ? `?plan=${encodeURIComponent(selectedPlan)}` : ""}`;
   const signingUp = mode === "sign-up";
   const resetting = mode === "reset-password";
@@ -110,87 +115,177 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAFAF9] flex items-center justify-center px-4">
-      <Card className="w-full max-w-md p-8 shadow-md">
-        <Link to="/" className="flex items-center gap-2 mb-8 text-[#111827] font-bold tracking-tight">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-[#0F766E] text-white text-xs font-black">W</div>
+    <main className="graph-paper flex min-h-screen bg-[#FBFBFF] [font-family:'Instrument_Sans',Inter,ui-sans-serif,sans-serif]">
+      {/* Brand panel */}
+      <aside className="graph-paper-dark sticky top-0 hidden h-screen w-[44%] flex-col justify-between bg-[#111111] p-10 text-white lg:flex xl:p-14">
+        <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
+          <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white text-sm font-bold">W</span>
           WorkSphere
         </Link>
+        <div>
+          <h2 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-white [font-family:'Instrument_Sans',Inter,ui-sans-serif,sans-serif] xl:text-5xl">
+            Your company,
+            <br />
+            on one page.
+          </h2>
+          <ul className="mt-10 space-y-5">
+            {[
+              { icon: <Users size={18} />, title: "People", text: "Employee records, teams and structure" },
+              { icon: <BriefcaseBusiness size={18} />, title: "Operations", text: "Attendance, leave, projects and tasks" },
+              { icon: <ShieldCheck size={18} />, title: "Policies", text: "Written once. Visible to everyone." },
+            ].map((row) => (
+              <li key={row.title} className="flex items-start gap-3.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white">{row.icon}</span>
+                <span>
+                  <span className="block text-[15px] font-semibold">{row.title}</span>
+                  <span className="block text-sm text-white/55">{row.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="text-sm text-white/45">Starter is free. No card is charged during setup.</p>
+      </aside>
 
-        <p className="text-xs font-semibold tracking-wider text-[#0F766E] uppercase mb-2">
-          {resetting ? "ACCOUNT SECURITY" : signingUp ? "A BETTER WAY TO WORK" : "WELCOME BACK"}
-        </p>
-        <h1 className="mb-2 text-2xl font-serif text-[#111827] tracking-tight">
-          {resetting ? "Choose a new password." : signingUp ? "Start with a clear space." : "Good to see you again."}
-        </h1>
-        <p className="mb-8 text-sm text-[#6B7280] leading-relaxed">
-          {resetting ? "Choose a new password for your WorkSphere account." : signingUp ? "Create your admin account, then set up a workspace around your company." : "Sign in to pick up where your team left off."}
-        </p>
+      {/* Form panel */}
+      <section className="flex flex-1 items-center justify-center px-5 py-16 sm:px-10">
+        <div className="w-full max-w-[400px]">
+          <Link to="/" className="mb-10 flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#111111] lg:hidden">
+            <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#111111] text-sm font-bold">W</span>
+            WorkSphere
+          </Link>
 
-        <form onSubmit={submit} className="space-y-5">
-          {signingUp && (
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-[#111827]">Your name</label>
-              <Input id="full-name" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Jordan Lee" />
-            </div>
+          <h1 className="text-3xl font-medium tracking-tight text-[#111111] [font-family:'Instrument_Sans',Inter,ui-sans-serif,sans-serif]">
+            {resetting ? "Choose a new password." : signingUp ? "Create your account." : "Good to see you again."}
+          </h1>
+          <p className="mt-3 leading-relaxed text-[#111111]/60">
+            {resetting
+              ? "Choose a new password for your WorkSphere account."
+              : signingUp
+                ? "Create your admin account, then set up a workspace around your company."
+                : "Sign in to pick up where your team left off."}
+          </p>
+          {signingUp && selectedPlanName && (
+            <p className="mt-5 inline-flex rounded-full border border-[#1A4BE0]/30 bg-[#EEF2FE] px-3.5 py-1.5 text-xs font-medium text-[#1A4BE0]">
+              Plan: {selectedPlanName}
+            </p>
           )}
-          {!resetting && (
+
+          <form onSubmit={submit} className="mt-8 space-y-5">
+            {signingUp && (
+              <div className="space-y-2">
+                <label htmlFor="full-name" className="text-sm font-medium text-[#111111]/80">
+                  Your name
+                </label>
+                <input id="full-name" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
+              </div>
+            )}
+            {!resetting && (
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium text-[#111111]/80">
+                  Work email
+                </label>
+                <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+              </div>
+            )}
             <div className="space-y-2">
-              <label className="text-xs font-medium text-[#111827]">Work email</label>
-              <Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" />
-            </div>
-          )}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-medium text-[#111827]">{resetting ? "New password" : "Password"}</label>
-              {!signingUp && !resetting && (
-                <button type="button" onClick={() => void resetPassword()} disabled={loading} className="text-xs font-medium text-[#0F766E] hover:underline transition-colors">
-                  Forgot password?
+              <div className="flex items-center justify-between">
+                <label htmlFor="password" className="text-sm font-medium text-[#111111]/80">
+                  {resetting ? "New password" : "Password"}
+                </label>
+                {!signingUp && !resetting && (
+                  <button
+                    type="button"
+                    onClick={() => void resetPassword()}
+                    disabled={loading}
+                    className="text-sm font-medium text-[#1A4BE0] transition-colors hover:underline disabled:opacity-50"
+                  >
+                    Forgot password?
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={signingUp || resetting ? "new-password" : "current-password"}
+                  required
+                  minLength={8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className={`${inputClass} pr-12`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-pressed={showPassword}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-[#111111]/45 transition-colors hover:text-[#111111]"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
-              )}
+              </div>
+              {(signingUp || resetting) && <p className="text-xs text-[#111111]/50">Use at least 8 characters.</p>}
             </div>
-            <Input id="password" type="password" autoComplete={signingUp || resetting ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" />
-          </div>
 
-          {signingUp && (
-            <label className="flex items-start gap-2 text-xs leading-5 text-[#6B7280]">
-              <input type="checkbox" required checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 accent-[#0F766E]" />
-              <span>I agree to the <Link className="font-medium text-[#0F766E] underline underline-offset-2" to="/terms">Terms</Link> and have read the <Link className="font-medium text-[#0F766E] underline underline-offset-2" to="/privacy">Privacy overview</Link>.</span>
-            </label>
+            {signingUp && (
+              <label className="flex items-start gap-2.5 text-sm leading-relaxed text-[#111111]/65">
+                <input
+                  type="checkbox"
+                  required
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[#1A4BE0]"
+                />
+                <span>
+                  I agree to the{" "}
+                  <Link className="font-medium text-[#1A4BE0] underline underline-offset-2" to="/terms">
+                    Terms
+                  </Link>{" "}
+                  and have read the{" "}
+                  <Link className="font-medium text-[#1A4BE0] underline underline-offset-2" to="/privacy">
+                    Privacy overview
+                  </Link>
+                  .
+                </span>
+              </label>
+            )}
+
+            {error && (
+              <p role="alert" className="rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C]">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#166534]">
+                {notice}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-full bg-[#1A4BE0] py-3.5 font-medium text-white shadow-[0_12px_28px_-10px_rgb(26_75_224/0.55)] transition-all hover:bg-[#143C9E] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60"
+            >
+              {loading ? "Please wait…" : resetting ? "Update password" : signingUp ? "Create your account" : "Sign in"}
+            </button>
+          </form>
+
+          {!resetting && (
+            <p className="mt-8 text-center text-sm text-[#111111]/60">
+              {signingUp ? "Already have an account?" : "New to WorkSphere?"}{" "}
+              <Link
+                to={signingUp ? "/sign-in" : `/sign-up${selectedPlan ? `?plan=${encodeURIComponent(selectedPlan)}` : ""}`}
+                className="font-semibold text-[#1A4BE0] hover:underline"
+              >
+                {signingUp ? "Sign in" : "Create an account"}
+              </Link>
+            </p>
           )}
 
-          {error && <p role="alert" className="text-sm text-[#DC2626] bg-[#FEF2F2] rounded-lg border border-[#FCA5A5] px-3 py-2">{error}</p>}
-          {notice && <p role="status" className="text-sm text-[#16A34A] bg-[#F0FDF4] rounded-lg border border-[#BBF7D0] px-3 py-2">{notice}</p>}
-
-          <button disabled={loading} className="w-full" type="submit">
-            {loading ? "Please wait…" : resetting ? "Update password" : signingUp ? "Create your account" : "Sign in"}
-          </button>
-        </form>
-
-        {!resetting && (
-          <p className="mt-8 text-center text-sm text-[#6B7280]">
-            {signingUp ? "Already have an account?" : "New to WorkSphere?"}{" "}
-            <Link to={signingUp ? "/sign-in" : `/sign-up${selectedPlan ? `?plan=${encodeURIComponent(selectedPlan)}` : ""}`} className="font-semibold text-[#0F766E] hover:underline transition-colors">
-              {signingUp ? "Sign in" : "Create an account"}
-            </Link>
-          </p>
-        )}
-
-        <p className="mt-8 text-xs text-[#9CA3AF]">© {new Date().getFullYear()} WorkSphere</p>
-      </Card>
-
-      {signingUp && (
-        <aside className="mt-8 flex flex-col items-center gap-4 text-center">
-          <div className="flex items-center gap-2 text-sm font-medium text-[#0F766E]">
-            <Check size={17} />
-            Built around your team
-          </div>
-          <h2 className="text-xl font-serif text-[#111827] tracking-tight">A workspace that works the way you do.</h2>
-          <p className="text-sm text-[#6B7280] max-w-md leading-relaxed">
-            Choose the products you need, write down the policies that matter and give your people one place to find it all.
-          </p>
-        </aside>
-      )}
+          <p className="mt-10 text-xs text-[#111111]/40">© {new Date().getFullYear()} WorkSphere</p>
+        </div>
+      </section>
     </main>
   );
 }

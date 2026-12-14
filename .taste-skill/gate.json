@@ -1,0 +1,813 @@
+{
+ "start": "2026-12-14T16:11:49.489Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-14T16:47:53.068Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 52,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T16:56:32.223Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T16:57:40.250Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T16:59:42.626Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T17:01:09.416Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T17:02:21.009Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T17:03:22.175Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T17:05:45.354Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 17,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "apps/web/dist/index.html",
+  "dir": "C:\\Users\\santh\\Music\\onespacein",
+  "kind": "software",
+  "start": "2026-12-14T16:11:49.489Z",
+  "by": "start.mjs",
+  "url": null,
+  "category": "workspace software",
+  "primary": "Start setup",
+  "root": "apps/web/dist"
+ },
+ "manual": true,
+ "roundKey": "080b58e61e2f7336:31c4fc01",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "080b58e61e2f7336",
+ "page": "apps/web/dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "text-only",
+    "where": "main#main-content > section \"This page is not part of the company.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main#main-content > section \"This page is not part of the company.\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\"",
+    "msg": "\"This page is not part of the company.\" does not name what is sold (workspace software, workspace, software, from flags)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.mt-auto.flex:nth-of-type(2) > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(1) > a:nth-of-type(1) \"Product areas\"",
+    "msg": "Tab stop 10, a \"Product areas\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.mt-auto.flex:nth-of-type(2) > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(1) > a:nth-of-type(1) \"Product areas\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main-content > section \"This page is not part of the company.The\"",
+    "msg": "the hero ends at 486px on a 900px screen, 414px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main-content > section \"This page is not part of the company.The\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\"",
+    "msg": "414px of the next section shows on the first screen (from 486px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\"",
+    "msg": "the section starts at 486px, 414px above the screen grid (1 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div:nth-of-type(1) > div.flex.flex-wrap > div.max-w-xl > h2 \"Your company on one page\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 414px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) > div.flex.flex-wrap > div.max-w-xl > h2 \"Your company on one page\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section \"This page is not part of the company.The\"",
+    "msg": "the content of section 1 runs 384px from the left and 384px from the right: the page's container starts at 120px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section \"This page is not part of the company.The\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Skip to contentWWorkSphereProduct areasW\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Skip to contentWWorkSphereProduct areasW\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section > div.public-container.wrap \"This page is not part of the company.The\"",
+    "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section > div.public-container.wrap \"This page is not part of the company.The\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "div#root > footer.closing.graph-paper-dark \"Your company on one page\"",
+    "msg": "55% of the section is empty: 64px above its first content, 848px of empty rows between its content, 16px under its last (p:nth-of-type(3)), in its 1688px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "div#root > footer.closing.graph-paper-dark \"Your company on one page\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.hidden.font-medium \"Sign in\"",
+    "msg": "nav link wraps to a second line",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     768
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.hidden.font-medium \"Sign in\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "footer.closing.graph-paper-dark div \"Your company on one pageCreate y\"",
+    "msg": "x 120 to 1320, the page runs 384 to 1056",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "footer.closing.graph-paper-dark div \"Your company on one pageCreate y\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "footer.closing.graph-paper-dark div.mt-auto.flex \"ProductProduct areasWorkspace se\"",
+    "msg": "x 120 to 1320, the page runs 384 to 1056",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "footer.closing.graph-paper-dark div.mt-auto.flex \"ProductProduct areasWorkspace se\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section section \"This page is not part of the com\"",
+    "msg": "486px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section section \"This page is not part of the com\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section section \"This page is not part of the com\"",
+    "msg": "ends at y 486, above the fold (900)",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section section \"This page is not part of the com\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "main#main-content > section > div.public-container.wrap > a.cta-dark \"Back to WorkSphere\"",
+    "msg": "\"Back to WorkSphere\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "footer.closing.graph-paper-dark > div.public-container.wrap > div:nth-of-type(1) > p.mt-6.select-none \"WorkSphere\"",
+    "msg": "large text over a effect reads at 1.3:1 at its worst tenth (needs 3:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.public-header.nav > div.public-container.wrap > nav.public-nav.hidden > a:nth-of-type(3) \"Plans and prices\"",
+    "msg": "\"Plans and prices\" goes to /pricing, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.hidden.font-medium \"Sign in\"",
+    "msg": "\"Sign in\" goes to /sign-in, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.cta-dark \"Start setup\"",
+    "msg": "\"Start setup\" goes to /sign-up, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.mt-auto.flex > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(2) > a:nth-of-type(1) \"Privacy\"",
+    "msg": "\"Privacy\" goes to /privacy, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.mt-auto.flex > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(2) > a:nth-of-type(2) \"Terms\"",
+    "msg": "\"Terms\" goes to /terms, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "main#main-content > section \"This page is not part of the company.\"",
+    "msg": "36% of the section is empty: 80px above its first content, 96px under its last (a.cta-dark), in its 486px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "div#root > footer.closing.graph-paper-dark \"Your company on one page\"",
+    "msg": "44% of the section is empty: 80px above its first content, 304px of empty rows between its content, 16px under its last (a:nth-of-type(3)), in its 900px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div#root > header.public-header.nav > div.public-container.wrap > a.public-brand \"W WorkSphere\"",
+    "msg": "a 138x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 61,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "text-only",
+   "where": "main#main-content > section \"This page is not part of the company.\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main#main-content > section \"This page is not part of the company.\""
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\"",
+   "msg": "\"This page is not part of the company.\" does not name what is sold (workspace software, workspace, software, from flags)",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "main#main-content > section > div.public-container.wrap > h1 \"This page is not part of the company.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.mt-auto.flex:nth-of-type(2) > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(1) > a:nth-of-type(1) \"Product areas\"",
+   "msg": "Tab stop 10, a \"Product areas\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.mt-auto.flex:nth-of-type(2) > nav.flex.gap-16 > div.flex.flex-col:nth-of-type(1) > a:nth-of-type(1) \"Product areas\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main-content > section \"This page is not part of the company.The\"",
+   "msg": "the hero ends at 486px on a 900px screen, 414px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main-content > section \"This page is not part of the company.The\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\"",
+   "msg": "414px of the next section shows on the first screen (from 486px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\"",
+   "msg": "the section starts at 486px, 414px above the screen grid (1 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#root > footer.closing.graph-paper-dark \"Your company on one pageCreate your Work\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div:nth-of-type(1) > div.flex.flex-wrap > div.max-w-xl > h2 \"Your company on one page\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 414px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) > div.flex.flex-wrap > div.max-w-xl > h2 \"Your company on one page\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section \"This page is not part of the company.The\"",
+   "msg": "the content of section 1 runs 384px from the left and 384px from the right: the page's container starts at 120px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section \"This page is not part of the company.The\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section > div.public-container.wrap \"This page is not part of the company.The\"",
+   "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section > div.public-container.wrap \"This page is not part of the company.The\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "div#root > footer.closing.graph-paper-dark \"Your company on one page\"",
+   "msg": "55% of the section is empty: 64px above its first content, 848px of empty rows between its content, 16px under its last (p:nth-of-type(3)), in its 1688px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "div#root > footer.closing.graph-paper-dark \"Your company on one page\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.hidden.font-medium \"Sign in\"",
+   "msg": "nav link wraps to a second line",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    768
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.public-header.nav > div.public-container.wrap > div.public-actions.justify-self-end > a.hidden.font-medium \"Sign in\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "footer.closing.graph-paper-dark div \"Your company on one pageCreate y\"",
+   "msg": "x 120 to 1320, the page runs 384 to 1056",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "footer.closing.graph-paper-dark div \"Your company on one pageCreate y\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "footer.closing.graph-paper-dark div.mt-auto.flex \"ProductProduct areasWorkspace se\"",
+   "msg": "x 120 to 1320, the page runs 384 to 1056",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "footer.closing.graph-paper-dark div.mt-auto.flex \"ProductProduct areasWorkspace se\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section section \"This page is not part of the com\"",
+   "msg": "486px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section section \"This page is not part of the com\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section section \"This page is not part of the com\"",
+   "msg": "ends at y 486, above the fold (900)",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section section \"This page is not part of the com\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "container-edges",
+   "where": "div#root \"Skip to contentWWorkSphereProduct areasW\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Skip to contentWWorkSphereProduct areasW\""
+   ],
+   "reason": "React mount root wraps the page; header.nav, main and footer.closing are its direct children, so the kit shell (static body children) cannot match literally."
+  }
+ ],
+ "warnCount": 11,
+ "at": "2026-12-14T17:05:45.356Z",
+ "openTold": true
+}

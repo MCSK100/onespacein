@@ -1,0 +1,11 @@
+{
+ "page": "apps/web/dist/index.html",
+ "dir": "C:\\Users\\santh\\Music\\onespacein",
+ "kind": "software",
+ "start": "2026-12-14T16:11:49.489Z",
+ "by": "start.mjs",
+ "url": null,
+ "category": "workspace software",
+ "primary": "Start setup",
+ "root": "apps/web/dist"
+}

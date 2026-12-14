@@ -10,7 +10,7 @@
     "dev": "npm run dev -w @worksphere/web",
     "dev:web": "npm run dev -w @worksphere/web",
     "dev:api": "npm run dev -w @worksphere/api",
-    "build": "npm run build -w @worksphere/web && npm run build -w @worksphere/api && npm run build -w @worksphere/worker",
+    "build": "npm run build -w @worksphere/shared-types && npm run build -w @worksphere/validation && npm run build -w @worksphere/ui && npm run build -w @worksphere/web && npm run build -w @worksphere/api && npm run build -w @worksphere/worker",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",

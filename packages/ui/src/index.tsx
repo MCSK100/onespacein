@@ -1,5 +1,5 @@
 import type { ComponentProps, ComponentType, ReactNode } from "react";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // Design tokens — light "creator done" theme
@@ -22,8 +22,8 @@ export const worksphereTokens = {
   borderLight: "#F3F4F6",
 
   // Brand — sophisticated green/slate
-  primary: "#0F766E",      // deep teal-green
-  primaryHover: "#115E59",
+  primary: "#1A4BE0",      // deep teal-green
+  primaryHover: "#143C9E",
   primaryLight: "#CCFBF1",
   secondary: "#374151",
 
@@ -80,7 +80,7 @@ export function Button({
   const base =
     "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none";
   const variants: Record<string, string> = {
-    primary: `bg-[#0F766E] text-white hover:bg-[#115E59] shadow-sm`,
+    primary: `bg-[#1A4BE0] text-white hover:bg-[#143C9E] shadow-sm`,
     secondary: `bg-[#374151] text-white hover:bg-[#4B5563]`,
     outline: `border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]`,
     ghost: `bg-transparent text-[#4B5563] hover:bg-[#F3F4F6]`,
@@ -119,7 +119,7 @@ export function Card({
 }: { children?: ReactNode; className?: string; padding?: "p-4" | "p-5" | "p-6" | "p-8" | "p-10"; hover?: boolean }) {
   return (
     <div
-      className={`rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200 ${hover ? "hover:shadow-md hover:border-[#0F766E]" : ""} ${padding} ${className}`}
+      className={`rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200 ${hover ? "hover:shadow-md hover:border-[#1A4BE0]" : ""} ${padding} ${className}`}
     >
       {children}
     </div>
@@ -134,7 +134,7 @@ export function Badge({
   const variants: Record<string, string> = {
     default: "bg-[#F3F4F6] text-[#4B5563]",
     secondary: "bg-[#E5E7EB] text-[#374151]",
-    success: "bg-[#ECFDF5] text-[#16A34A]",
+    success: "bg-[#EEF2FE] text-[#16A34A]",
     warning: "bg-[#FEF3C7] text-[#B45309]",
     destructive: "bg-[#FEF2F2] text-[#DC2626]",
   };
@@ -151,7 +151,7 @@ export function Input({
 }: ComponentProps<"input">) {
   return (
     <input
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#0F766E] focus:border-[#0F766E] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
+      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
       {...props}
     />
   );
@@ -163,7 +163,7 @@ export function Textarea({
 }: ComponentProps<"textarea">) {
   return (
     <textarea
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#0F766E] focus:border-[#0F766E] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
+      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
       {...props}
     />
   );
@@ -176,7 +176,7 @@ export function Select({
 }: ComponentProps<"select">) {
   return (
     <select
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#0F766E] focus:border-[#0F766E] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] appearance-none ${className}`}
+      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] appearance-none ${className}`}
       {...props}
     >
       {children}
@@ -224,7 +224,7 @@ export function TabsTrigger({
   selected = false,
 }: { children?: ReactNode; className?: string; selected?: boolean }) {
   return (
-    <button className={`rounded-md px-3 py-1.5 text-sm transition-colors ${selected ? "bg-[#0F766E] text-white" : "text-[#6B7280] hover:bg-[#F3F4F6]" } ${className}`}>
+    <button className={`rounded-md px-3 py-1.5 text-sm transition-colors ${selected ? "bg-[#1A4BE0] text-white" : "text-[#6B7280] hover:bg-[#F3F4F6]" } ${className}`}>
       {children}
     </button>
   );
@@ -254,7 +254,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 export function Spinner({ className = "" }: { className?: string }) {
   return (
-    <svg className={`animate-spin h-5 w-5 text-[#0F766E] ${className}`} viewBox="0 0 24 24">
+    <svg className={`animate-spin h-5 w-5 text-[#1A4BE0] ${className}`} viewBox="0 0 24 24">
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
     </svg>
@@ -282,7 +282,7 @@ export function SectionHeading({
 }: { children?: ReactNode; kicker?: string; title?: string; description?: string; className?: string }) {
   return (
     <div className={`flex flex-col gap-1.5 text-center sm:text-left max-w-3xl mx-auto ${className}`}>
-      {kicker && <span className="text-xs font-semibold tracking-wider text-[#0F766E] uppercase">{kicker}</span>}
+      {kicker && <span className="text-xs font-semibold tracking-wider text-[#1A4BE0] uppercase">{kicker}</span>}
       {title && <h2 className="text-3xl sm:text-4xl font-serif text-[#111827] tracking-tight">{title}</h2>}
       {description && <p className="text-[#4B5563] leading-relaxed">{description}</p>}
       {children}
@@ -337,7 +337,7 @@ export function StatCard({
             {trend === "up" ? "▲" : trend === "down" ? "▼" : "—"} {delta}
           </p>}
         </div>
-        {Icon && <Icon className="h-8 w-8 text-[#0F766E]/20" />}
+        {Icon && <Icon className="h-8 w-8 text-[#1A4BE0]/20" />}
       </div>
     </Card>
   );
@@ -374,7 +374,7 @@ export function Breadcrumb({
       {items.map((item, index) => (
         <Fragment key={item.label}>
           {item.href ? (
-            <a href={item.href} className="hover:text-[#0F766E] transition-colors">
+            <a href={item.href} className="hover:text-[#1A4BE0] transition-colors">
               {item.label}
             </a>
           ) : (
@@ -397,7 +397,7 @@ export function SearchInput({
       <input
         type="search"
         placeholder={placeholder}
-        className="w-full rounded-lg border border-[#E5E7EB] bg-white pl-10 pr-3 py-2 text-sm text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#0F766E] focus:border-[#0F766E]"
+        className="w-full rounded-lg border border-[#E5E7EB] bg-white pl-10 pr-3 py-2 text-sm text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0]"
         {...props}
       />
     </div>
@@ -410,6 +410,7 @@ export function SearchInput({
 
 export interface ChatMessage {
   id: string;
+  roomId?: string;
   text: string;
   senderId: string;
   senderName: string;
@@ -443,15 +444,23 @@ export function ChatWindow({
   onSendMessage: (text: string) => void;
   onSelectRoom: (roomId: string) => void;
 }) {
+  const [draft, setDraft] = useState("");
   const activeRoom = rooms.find((r) => r.id === activeRoomId);
-  const roomMessages = messages.filter((m) => m.senderId !== "system" || true);
+  const roomMessages = messages.filter((m) => !m.roomId || m.roomId === activeRoomId);
+
+  function sendDraft() {
+    const text = draft.trim();
+    if (!text || !activeRoomId) return;
+    onSendMessage(text);
+    setDraft("");
+  }
 
   return (
     <div className="flex h-full w-full bg-white border-l border-[#E5E7EB]">
       {/* Rooms list */}
       <div className="w-80 border-r border-[#E5E7EB] bg-[#FAFAF9] flex flex-col">
         <div className="flex items-center gap-3 px-4 py-4 border-b border-[#E5E7EB]">
-          <div className="h-8 w-8 rounded-full bg-[#0F766E] flex items-center justify-center text-white text-xs font-bold">
+          <div className="h-8 w-8 rounded-full bg-[#1A4BE0] flex items-center justify-center text-white text-xs font-bold">
             C
           </div>
           <div>
@@ -464,7 +473,7 @@ export function ChatWindow({
             <input
               type="text"
               placeholder="Search conversations"
-              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#111827] pl-8 focus:outline-none focus:ring-1 focus:ring-[#0F766E]"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#111827] pl-8 focus:outline-none focus:ring-1 focus:ring-[#1A4BE0]"
             />
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]">
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -480,12 +489,12 @@ export function ChatWindow({
               onClick={() => onSelectRoom(room.id)}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                 activeRoomId === room.id
-                  ? "bg-[#ECFDF5] text-[#0F766E] font-medium"
+                  ? "bg-[#EEF2FE] text-[#1A4BE0] font-medium"
                   : "text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
               }`}
             >
               <div className={`h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-bold ${
-                room.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#0F766E]/10 text-[#0F766E]"
+                room.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#1A4BE0]/10 text-[#1A4BE0]"
               }`}>
                 {room.members?.[0]?.avatar?.charAt(0).toUpperCase() || room.name.charAt(0).toUpperCase()}
               </div>
@@ -496,7 +505,7 @@ export function ChatWindow({
                 )}
               </div>
               {room.unreadCount > 0 && (
-                <div className="h-5 w-5 rounded-full bg-[#0F766E] flex items-center justify-center text-[10px] text-white font-bold">
+                <div className="h-5 w-5 rounded-full bg-[#1A4BE0] flex items-center justify-center text-[10px] text-white font-bold">
                   {room.unreadCount}
                 </div>
               )}
@@ -511,7 +520,7 @@ export function ChatWindow({
         <div className="flex items-center gap-3 px-5 py-3 border-b border-[#E5E7EB] bg-white">
           <div className="flex items-center gap-2">
             <div className={`h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-bold ${
-              activeRoom?.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#0F766E]/10 text-[#0F766E]"
+              activeRoom?.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#1A4BE0]/10 text-[#1A4BE0]"
             }`}>
               {activeRoom?.name.charAt(0).toUpperCase() || "?"}
             </div>
@@ -556,13 +565,13 @@ export function ChatWindow({
                 <div
                   className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm ${
                     msg.senderId === currentUser.id
-                      ? "bg-[#0F766E] text-white rounded-tr-none"
+                      ? "bg-[#1A4BE0] text-white rounded-tr-none"
                       : "bg-[#E5E7EB] text-[#111827] rounded-tl-none"
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-0.5">
                     {msg.senderId !== currentUser.id && (
-                      <span className="text-[10px] font-semibold {msg.senderId === currentUser.id ? 'text-white/80' : 'text-[#6B7280]'}">
+                      <span className="text-[10px] font-semibold text-[#6B7280]">
                         {msg.senderName}
                       </span>
                     )}
@@ -588,12 +597,24 @@ export function ChatWindow({
             <input
               type="text"
               placeholder="Type a message…"
-              className="flex-1 h-9 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm text-[#111827] focus:outline-none focus:ring-1 focus:ring-[#0F766E] disabled:bg-[#F3F4F6] disabled:text-[#9CA3AF]"
+              aria-label="Type a message"
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  sendDraft();
+                }
+              }}
+              className="flex-1 h-9 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm text-[#111827] focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] disabled:bg-[#F3F4F6] disabled:text-[#9CA3AF]"
               disabled={!activeRoomId}
             />
             <button
-              disabled={!activeRoomId}
-              className="h-9 w-9 rounded-lg bg-[#0F766E] text-white hover:bg-[#115E59] disabled:bg-[#E5E7EB] disabled:text-[#9CA3AF] disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+              type="button"
+              aria-label="Send message"
+              onClick={sendDraft}
+              disabled={!activeRoomId || !draft.trim()}
+              className="h-9 w-9 rounded-lg bg-[#1A4BE0] text-white hover:bg-[#143C9E] disabled:bg-[#E5E7EB] disabled:text-[#9CA3AF] disabled:cursor-not-allowed transition-colors flex items-center justify-center"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -611,7 +632,7 @@ export function ChatButton({ onToggle, open }: { onToggle: () => void; open: boo
     <button
       onClick={onToggle}
       className={`fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full shadow-large transition-all duration-200 flex items-center justify-center ${
-        open ? "bg-[#115E59]" : "bg-[#0F766E]"
+        open ? "bg-[#143C9E]" : "bg-[#1A4BE0]"
       } text-white`}
     >
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

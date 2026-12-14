@@ -2,7 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Plus, Search, Users } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import { useWorkspaceStore } from "../../stores/workspace";
-import { Card, Button, Input, Badge, EmptyState, Separator } from "@worksphere/ui";
+import { Card, Button, Input, Badge, EmptyState } from "@worksphere/ui";
 
 interface Employee {
   id: string;

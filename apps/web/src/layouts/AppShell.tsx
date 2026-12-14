@@ -23,7 +23,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useWorkspaceStore } from "../stores/workspace";
 import { defaultCompanySettings, parseCompanySettings, products } from "../lib/productCatalog";
-import { Button, Badge, Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
+import { Badge, Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
 
@@ -95,10 +95,11 @@ export default function AppShell() {
     { id: "design", name: "Design Crew", type: "channel" as const, description: "UI/UX and branding", unreadCount: 1, lastMessage: "New design system ready", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "5", name: "Jordan Lee", avatar: "JL", online: true }] },
     { id: "dm-sarah", name: "Sarah Chen", type: "direct" as const, description: "Direct message", unreadCount: 3, lastMessage: "Are you free for a quick call?", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }] },
   ]);
+  const [activeChatRoomId, setActiveChatRoomId] = useState<string>("general");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    { id: "1", text: "Welcome to WorkSphere Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
-    { id: "2", text: "Hello team! This is our internal chat powered by WorkSphere.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
-    { id: "3", text: "Great to have this integrated directly in the workspace.", senderId: "2", senderName: "Mike Ross", senderAvatar: "MR", timestamp: "9:08 AM", type: "text" as const },
+    { id: "1", roomId: "general", text: "Welcome to WorkSphere Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
+    { id: "2", roomId: "general", text: "Hello team! This is our internal chat powered by WorkSphere.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
+    { id: "3", roomId: "general", text: "Great to have this integrated directly in the workspace.", senderId: "2", senderName: "Mike Ross", senderAvatar: "MR", timestamp: "9:08 AM", type: "text" as const },
   ]);
   const currentUser = { id: "1", name: "Sarah Chen", avatar: "SC" };
   const organizationId = useWorkspaceStore((state) => state.organizationId);
@@ -210,6 +211,7 @@ export default function AppShell() {
     if (!text.trim()) return;
     const newMessage: ChatMessage = {
       id: Date.now().toString(),
+      roomId: activeChatRoomId,
       text,
       senderId: currentUser.id,
       senderName: currentUser.name,
@@ -225,8 +227,6 @@ export default function AppShell() {
       return room;
     }));
   }
-
-  const activeChatRoomId = chatRooms.find((r) => r.id === "general")?.id || null;
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#111827]">
@@ -337,6 +337,7 @@ export default function AppShell() {
               currentUser={currentUser}
               onSendMessage={handleSendMessage}
               onSelectRoom={(id: string) => {
+                setActiveChatRoomId(id);
                 setChatRooms((prev) => prev.map((r) => r.id === id ? { ...r, unreadCount: 0 } : r));
               }}
             />

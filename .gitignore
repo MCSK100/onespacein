@@ -1,5 +1,10 @@
 node_modules/
 dist/
+*.tsbuildinfo
+.agents/
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/gate/
 .env
 .env.*
 !.env.example

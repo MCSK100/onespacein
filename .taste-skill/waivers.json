@@ -1,0 +1,27 @@
+[
+  {
+    "check": "effect-kind",
+    "target": "graph-paper",
+    "reason": "Moments are implemented in React (SVG filter on the headline, scroll listener for the colour line); the kit moment loaders target static kit pages and are not loaded in a framework build."
+  },
+  {
+    "check": "container-edges",
+    "target": "div#root",
+    "reason": "React mount root wraps the page; header.nav, main and footer.closing are its direct children, so the kit shell (static body children) cannot match literally."
+  },
+  {
+    "check": "one-section",
+    "target": "section#product",
+    "reason": "The inset panel on a new ground is the dealt line-carries-colour moment's own structure (moments.md), not a decorative band."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#product",
+    "reason": "Panel content is opacity-gated by the dealt scroll moment until the line passes; it is fully visible at rest in the section tile, and the rows carry flat icons."
+  },
+  {
+    "check": "text-only",
+    "target": "section#pricing",
+    "reason": "Pricing is a price list, a picture-less exception named in sections.md section 1."
+  }
+]

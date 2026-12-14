@@ -31,6 +31,14 @@ export default tseslint.config(
     }
   },
   {
+    files: ["**/*.cjs"],
+    languageOptions: {
+      globals: {
+        module: "readonly"
+      }
+    }
+  },
+  {
     files: ["apps/api/src/**/*.ts"],
     rules: {
       "no-undef": "off"

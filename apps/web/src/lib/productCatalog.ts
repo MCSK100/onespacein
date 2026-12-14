@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export const products = [
   { id: "people", name: "People", description: "Employee records, teams and organization structure", routes: ["employees", "departments", "teams", "organization-chart", "employee-onboarding"] },
   { id: "operations", name: "Operations", description: "Attendance, leave, projects, tasks and service desk", routes: ["attendance", "leave", "timesheets", "projects", "boards", "tasks", "tickets"] },
@@ -82,6 +84,4 @@ export const companySettingsSchema = z.object({
 export function parseCompanySettings(value: unknown): CompanySettings {
   return companySettingsSchema.parse(value);
 }
-
-import { z } from "zod";
 
