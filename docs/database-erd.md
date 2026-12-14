@@ -1,4 +1,4 @@
-# WorkSphere Database ERD and Migration Plan
+# Workspace Database ERD and Migration Plan
 
 ## ERD convention
 

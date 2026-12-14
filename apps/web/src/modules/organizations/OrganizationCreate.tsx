@@ -34,7 +34,7 @@ export default function OrganizationCreate() {
   const setOrganizationId = useWorkspaceStore((state) => state.setOrganizationId);
 
   useEffect(() => {
-    document.title = "Set up your company — WorkSphere";
+    document.title = "Set up your company — Workspace";
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -110,7 +110,7 @@ export default function OrganizationCreate() {
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-[#111827] font-bold tracking-tight">
             <div className="grid h-8 w-8 place-items-center rounded-lg bg-[#1A4BE0] text-white text-xs font-black">W</div>
-            WorkSphere
+            Workspace
           </Link>
           <div className="flex items-center gap-2 text-xs font-medium text-[#6B7280]">
             <ShieldCheck size={14} className="text-[#1A4BE0]" />

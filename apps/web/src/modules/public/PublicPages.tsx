@@ -41,7 +41,7 @@ function Brand({ className }: { className?: string }) {
   return (
     <Link to="/" className={`public-brand ${className ?? ""}`}>
       <span className="public-brand-mark">W</span>
-      WorkSphere
+      Workspace
     </Link>
   );
 }
@@ -96,7 +96,7 @@ export function MarketingFooter() {
           <div className="max-w-xl">
             <h2 className="text-[#FFFFFF]">Your company on one page</h2>
             <p className="mt-4 text-lg leading-relaxed text-white/60">
-              Create your WorkSphere account, switch on what you need, and write the policies down once.
+              Create your Workspace account, switch on what you need, and write the policies down once.
             </p>
           </div>
           <Link
@@ -111,7 +111,7 @@ export function MarketingFooter() {
             aria-hidden="true"
             className="mt-6 select-none text-[16vw] font-semibold leading-[0.95] tracking-[-0.04em] text-white/10 lg:text-[8rem]"
           >
-            WorkSphere
+            Workspace
           </p>
         </div>
 
@@ -134,9 +134,9 @@ export function MarketingFooter() {
             </div>
           </nav>
           <div className="flex flex-col gap-3 text-sm text-white/45">
-            <p>WorkSphere</p>
+            <p>Workspace</p>
             <p>Starter is free. No card is charged during setup.</p>
-            <p>© {new Date().getFullYear()} WorkSphere. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Workspace. All rights reserved.</p>
           </div>
         </div>
       </div>
@@ -545,7 +545,7 @@ function WorkspaceWindow() {
         <aside className="hidden w-56 shrink-0 flex-col border-r border-[#111111]/10 p-4 sm:flex">
           <p className="flex items-center gap-2.5 px-2 pb-4 pt-1 text-[15px] font-semibold text-[#111111]">
             <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] text-[11px] font-bold">W</span>
-            WorkSphere
+            Workspace
           </p>
           <nav className="flex flex-col gap-1 text-sm" aria-label="Preview views">
             <span className="flex flex-col gap-1">
@@ -717,7 +717,7 @@ export function LandingPage() {
   return (
     <MarketingLayout>
       <Seo
-        title="WorkSphere — Workspace software for growing teams"
+        title="Workspace — Workspace software for growing teams"
         description="Workspace software for growing teams. People, projects, learning and policies in one workspace you set up yourself. Starter is free."
       />
 
@@ -844,7 +844,7 @@ export function LandingPage() {
             {[
               {
                 number: "1",
-                title: "Create your WorkSphere account",
+                title: "Create your Workspace account",
                 description: "Confirm your email and name your workspace. Invite the people who should be in it from day one.",
               },
               {
@@ -855,7 +855,7 @@ export function LandingPage() {
               },
               {
                 number: "3",
-                title: "Leave settings in WorkSphere",
+                title: "Leave settings in Workspace",
                 description: "Set leave, approvals, attendance and the work week once, in writing.",
               },
             ].map((step) => (
@@ -930,7 +930,7 @@ export function LandingPage() {
         <div className="public-container wrap grid items-center gap-12 pb-24 pt-[120px] max-md:pb-16 max-md:pt-24 lg:grid-cols-[510px_1fr] lg:gap-0">
           <div className="lg:pr-12">
             <SectionIntro
-              title="WorkSphere policies"
+              title="Workspace policies"
               intro="Leave, approvals and attendance, set once by an admin and visible to everyone. No hunting through chat threads for what was agreed."
             />
             <p className="mt-6 text-[15px] leading-relaxed text-[#111111]/70">
@@ -1129,10 +1129,10 @@ export function LandingPage() {
         <div className="public-container wrap grid gap-12 pb-24 pt-[120px] max-md:gap-8 max-md:pb-16 max-md:pt-24 lg:grid-cols-[510px_1fr] lg:gap-0">
           <div className="lg:col-span-5">
             <SectionIntro
-              title="Contact WorkSphere"
+              title="Contact Workspace"
               intro="Send a message and a human will reply. For anything held in your employer's workspace, ask your administrator first."
             />
-            <a href="mailto:hello@worksphere.example" className="cta-ghost mt-8">
+            <a href="mailto:hello@workspace.example" className="cta-ghost mt-8">
               <Mail size={16} className="mr-2" />
               Email us
             </a>
@@ -1156,7 +1156,7 @@ export function LandingPage() {
           </div>
           <form
             className="rounded-[20px] border border-[#111111]/12 bg-white p-6 shadow-[0_24px_50px_-32px_rgb(17_17_17/0.35)] sm:p-8 lg:col-span-7"
-            action="mailto:hello@worksphere.example"
+            action="mailto:hello@workspace.example"
             method="post"
             encType="text/plain"
           >
@@ -1213,7 +1213,7 @@ export function LandingPage() {
 export function PricingPage() {
   return (
     <MarketingLayout>
-      <Seo title="Plans and prices — WorkSphere" description="Workspace software for growing teams. Compare Starter, Growth and Enterprise. Starter is free." />
+      <Seo title="Plans and prices — Workspace" description="Workspace software for growing teams. Compare Starter, Growth and Enterprise. Starter is free." />
       <section className="graph-paper">
         <div className="public-container wrap pb-24 pt-[120px] max-md:pb-16 max-md:pt-24">
           <h1>
@@ -1260,11 +1260,11 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const isPrivacy = kind === "privacy";
   const title = isPrivacy ? "Privacy overview" : "Terms of use";
   const description = isPrivacy
-    ? "Read the WorkSphere privacy overview and learn how to manage company and employee information."
-    : "Review the WorkSphere service terms and responsibilities for workspace administrators and members.";
+    ? "Read the Workspace privacy overview and learn how to manage company and employee information."
+    : "Review the Workspace service terms and responsibilities for workspace administrators and members.";
   return (
     <MarketingLayout>
-      <Seo title={title + " — WorkSphere"} description={description} />
+      <Seo title={title + " — Workspace"} description={description} />
       <section>
         <div className="public-container wrap max-w-3xl pb-24 pt-[120px] max-md:pt-24">
           <h1 className="!text-4xl sm:!text-5xl">{title}</h1>
@@ -1274,7 +1274,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
               <>
                 <section>
                   <h2 className="mb-2 !text-xl">A note about this overview</h2>
-                  <p>WorkSphere helps organizations manage people, operations and internal policies. The organization that invites you to its workspace is generally responsible for deciding what information to enter and how it is used.</p>
+                  <p>Workspace helps organizations manage people, operations and internal policies. The organization that invites you to its workspace is generally responsible for deciding what information to enter and how it is used.</p>
                 </section>
                 <section>
                   <h2 className="mb-2 !text-xl">Information in a workspace</h2>
@@ -1293,7 +1293,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
               <>
                 <section>
                   <h2 className="mb-2 !text-xl">Using the service</h2>
-                  <p>WorkSphere provides organization workspaces for managing people, projects and internal workflows.</p>
+                  <p>Workspace provides organization workspaces for managing people, projects and internal workflows.</p>
                 </section>
                 <section>
                   <h2 className="mb-2 !text-xl">Accounts and acceptable use</h2>
@@ -1326,7 +1326,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
 export function NotFoundPage() {
   return (
     <MarketingLayout>
-      <Seo title="Page not found — WorkSphere" description="The page you're looking for could not be found." />
+      <Seo title="Page not found — Workspace" description="The page you're looking for could not be found." />
       <section>
         <div className="public-container wrap max-w-2xl pb-28 pt-[120px] max-md:pt-24">
           <h1 className="!text-4xl sm:!text-5xl">This page is not part of the company.</h1>
@@ -1335,7 +1335,7 @@ export function NotFoundPage() {
             off.
           </p>
           <Link to="/" className="cta-dark">
-            Back to WorkSphere
+            Back to Workspace
           </Link>
         </div>
       </section>

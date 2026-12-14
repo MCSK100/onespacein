@@ -90,7 +90,7 @@ function PublicOnly({ children }: { children: ReactNode }) {
 function RouteLoading() {
   return (
     <main className="grid min-h-screen place-items-center bg-[#F7F8FC] text-sm text-[#747B91] dark:bg-[#101522]">
-      Loading WorkSphere…
+      Loading Workspace…
     </main>
   );
 }

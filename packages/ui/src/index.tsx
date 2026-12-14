@@ -464,7 +464,7 @@ export function ChatWindow({
             C
           </div>
           <div>
-            <p className="text-xs font-semibold text-[#111827]">WorkSphere Chat</p>
+            <p className="text-xs font-semibold text-[#111827]">Workspace Chat</p>
             <p className="text-[10px] text-[#6B7280]">Team collaboration</p>
           </div>
         </div>

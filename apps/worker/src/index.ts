@@ -1,1 +1,1 @@
-console.log("WorkSphere worker ready");
+console.log("Workspace worker ready");

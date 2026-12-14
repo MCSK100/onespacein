@@ -1,4 +1,4 @@
-# WorkSphere Implementation Roadmap
+# Workspace Implementation Roadmap
 
 ## Phase 0: Foundation
 

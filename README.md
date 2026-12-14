@@ -1,6 +1,6 @@
-# WorkSphere
+# Workspace
 
-WorkSphere is a multi-tenant company workspace with a public product site, Supabase authentication, organization onboarding, configurable product areas, company policy settings, and an Express API.
+Workspace is a multi-tenant company workspace with a public product site, Supabase authentication, organization onboarding, configurable product areas, company policy settings, and an Express API.
 
 ## Local setup
 

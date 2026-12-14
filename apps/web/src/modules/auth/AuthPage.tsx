@@ -29,7 +29,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   const resetting = mode === "reset-password";
 
   useEffect(() => {
-    document.title = resetting ? "Choose a new password — WorkSphere" : signingUp ? "Create an account — WorkSphere" : "Sign in — WorkSphere";
+    document.title = resetting ? "Choose a new password — Workspace" : signingUp ? "Create an account — Workspace" : "Sign in — Workspace";
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -120,7 +120,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
       <aside className="graph-paper-dark sticky top-0 hidden h-screen w-[44%] flex-col justify-between bg-[#111111] p-10 text-white lg:flex xl:p-14">
         <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white text-sm font-bold">W</span>
-          WorkSphere
+          Workspace
         </Link>
         <div>
           <h2 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-white [font-family:'Instrument_Sans',Inter,ui-sans-serif,sans-serif] xl:text-5xl">
@@ -152,7 +152,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
         <div className="w-full max-w-[400px]">
           <Link to="/" className="mb-10 flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#111111] lg:hidden">
             <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#111111] text-sm font-bold">W</span>
-            WorkSphere
+            Workspace
           </Link>
 
           <h1 className="text-3xl font-medium tracking-tight text-[#111111] [font-family:'Instrument_Sans',Inter,ui-sans-serif,sans-serif]">
@@ -160,7 +160,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
           </h1>
           <p className="mt-3 leading-relaxed text-[#111111]/60">
             {resetting
-              ? "Choose a new password for your WorkSphere account."
+              ? "Choose a new password for your Workspace account."
               : signingUp
                 ? "Create your admin account, then set up a workspace around your company."
                 : "Sign in to pick up where your team left off."}
@@ -273,7 +273,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
 
           {!resetting && (
             <p className="mt-8 text-center text-sm text-[#111111]/60">
-              {signingUp ? "Already have an account?" : "New to WorkSphere?"}{" "}
+              {signingUp ? "Already have an account?" : "New to Workspace?"}{" "}
               <Link
                 to={signingUp ? "/sign-in" : `/sign-up${selectedPlan ? `?plan=${encodeURIComponent(selectedPlan)}` : ""}`}
                 className="font-semibold text-[#1A4BE0] hover:underline"
@@ -283,7 +283,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
             </p>
           )}
 
-          <p className="mt-10 text-xs text-[#111111]/40">© {new Date().getFullYear()} WorkSphere</p>
+          <p className="mt-10 text-xs text-[#111111]/40">© {new Date().getFullYear()} Workspace</p>
         </div>
       </section>
     </main>

@@ -38,7 +38,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use(pinoHttp());
 
 app.get("/api/v1/health", (_req, res) => {
-  res.json({ success: true, data: { status: "ok", service: "worksphere-api" } });
+  res.json({ success: true, data: { status: "ok", service: "workspace-api" } });
 });
 
 app.get("/api/v1/me", authenticate, (req: AuthenticatedRequest, res) => {
@@ -494,6 +494,6 @@ export { app };
 
 if (process.env.NODE_ENV !== "test") {
   app.listen(env.PORT, () => {
-    console.log(`WorkSphere API listening on port ${env.PORT}`);
+    console.log(`Workspace API listening on port ${env.PORT}`);
   });
 }

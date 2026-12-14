@@ -18,7 +18,7 @@ export default function ModulePage({ title }: { title: string }) {
           <button className="text-sm text-[#747B91]">Filter</button>
         </div>
         <div className="grid min-h-64 place-items-center p-8 text-center">
-          <div><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-[#EFEEFF] text-[#5B5CE2]">{title[0]?.toUpperCase()}</div><p className="font-medium">{label} workspace</p><p className="mt-1 max-w-md text-sm text-[#747B91]">Create the first record or connect this module to the WorkSphere API.</p></div>
+          <div><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-[#EFEEFF] text-[#5B5CE2]">{title[0]?.toUpperCase()}</div><p className="font-medium">{label} workspace</p><p className="mt-1 max-w-md text-sm text-[#747B91]">Create the first record or connect this module to the Workspace API.</p></div>
         </div>
       </div>
     </div>

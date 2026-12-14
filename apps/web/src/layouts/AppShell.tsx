@@ -89,7 +89,7 @@ export default function AppShell() {
   const [organizations, setOrganizations] = useState<Array<{ id: string; name: string }>>([]);
   const [workspaceError, setWorkspaceError] = useState("");
   const [chatRooms, setChatRooms] = useState<ChatRoom[]>([
-    { id: "general", name: "General", type: "channel" as const, description: "Company-wide announcements", unreadCount: 0, lastMessage: "Welcome to WorkSphere Chat!", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "2", name: "Mike Ross", avatar: "MR", online: true }] },
+    { id: "general", name: "General", type: "channel" as const, description: "Company-wide announcements", unreadCount: 0, lastMessage: "Welcome to Workspace Chat!", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "2", name: "Mike Ross", avatar: "MR", online: true }] },
     { id: "product", name: "Product Team", type: "channel" as const, description: "Product development discussions", unreadCount: 2, lastMessage: "New feature specs posted", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "3", name: "Emily Watson", avatar: "EW", online: false }] },
     { id: "engineering", name: "Engineering", type: "channel" as const, description: "Technical discussions", unreadCount: 0, lastMessage: "Deploy scheduled for Friday", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "4", name: "Alex Kim", avatar: "AK", online: true }] },
     { id: "design", name: "Design Crew", type: "channel" as const, description: "UI/UX and branding", unreadCount: 1, lastMessage: "New design system ready", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "5", name: "Jordan Lee", avatar: "JL", online: true }] },
@@ -97,8 +97,8 @@ export default function AppShell() {
   ]);
   const [activeChatRoomId, setActiveChatRoomId] = useState<string>("general");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    { id: "1", roomId: "general", text: "Welcome to WorkSphere Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
-    { id: "2", roomId: "general", text: "Hello team! This is our internal chat powered by WorkSphere.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
+    { id: "1", roomId: "general", text: "Welcome to Workspace Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
+    { id: "2", roomId: "general", text: "Hello team! This is our internal chat powered by Workspace.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
     { id: "3", roomId: "general", text: "Great to have this integrated directly in the workspace.", senderId: "2", senderName: "Mike Ross", senderAvatar: "MR", timestamp: "9:08 AM", type: "text" as const },
   ]);
   const currentUser = { id: "1", name: "Sarah Chen", avatar: "SC" };
@@ -109,7 +109,7 @@ export default function AppShell() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Your company workspace — WorkSphere";
+    document.title = "Your company workspace — Workspace";
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -237,7 +237,7 @@ export default function AppShell() {
         <div className="flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#0F766E] text-sm font-bold text-white">W</div>
-            {!collapsed && <span className="font-semibold tracking-tight text-[#111827]">WorkSphere</span>}
+            {!collapsed && <span className="font-semibold tracking-tight text-[#111827]">Workspace</span>}
           </div>
           <button className="hidden lg:block p-2 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#0F766E] transition-colors" onClick={() => setCollapsed((v) => !v)} aria-label="Collapse sidebar">
             <Menu size={18} />
@@ -325,7 +325,7 @@ export default function AppShell() {
           <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setIsChatOpen(false)} />
           <div className="absolute inset-y-0 right-0 z-50 w-full lg:w-[600px] lg:relative lg:static bg-white shadow-large flex flex-col transition-all duration-300">
             <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E7EB] bg-white">
-              <h2 className="text-sm font-semibold text-[#111827]">WorkSphere Chat</h2>
+              <h2 className="text-sm font-semibold text-[#111827]">Workspace Chat</h2>
               <button onClick={() => setIsChatOpen(false)} className="h-8 w-8 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] flex items-center justify-center">
                 <X size={18} />
               </button>

@@ -1,8 +1,8 @@
-# WorkSphere Architecture Plan
+# Workspace Architecture Plan
 
 ## 1. Goals and boundaries
 
-WorkSphere is a modular multi-tenant SaaS platform. The system will start as a single deployable API and worker, with modular boundaries that can be split later. It will not use microservices during initial delivery.
+Workspace is a modular multi-tenant SaaS platform. The system will start as a single deployable API and worker, with modular boundaries that can be split later. It will not use microservices during initial delivery.
 
 Core guarantees:
 
@@ -77,7 +77,7 @@ Supabase is used for Auth, PostgreSQL, RLS, Realtime, and Storage-compatible wor
 ### Identity model
 
 - `auth.users.id` identifies a Supabase account.
-- `users` is the global WorkSphere profile and is associated with one or many memberships.
+- `users` is the global Workspace profile and is associated with one or many memberships.
 - `organization_members` associates a user to an organization.
 - `employees` is organization-specific and is not a global substitute for a user.
 - A user may hold an organization role and an employee record in one or multiple organizations.
@@ -179,7 +179,7 @@ Cross-domain operations call domain services or repositories within the API proc
 - Zustand only for small client-only state such as active organization and UI preferences.
 - React Hook Form plus Zod for forms.
 - TanStack Table for operational tables.
-- Shared shadcn/ui primitives and WorkSphere theme tokens.
+- Shared shadcn/ui primitives and Workspace theme tokens.
 - FullCalendar for calendar views.
 - dnd-kit for kanban operations.
 - Tiptap for rich text.

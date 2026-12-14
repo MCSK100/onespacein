@@ -118,7 +118,7 @@ export default function CompanySettingsPage() {
       <div>
         <p className="text-xs font-medium tracking-wider text-[#9CA3AF] uppercase">Company / Settings</p>
         <h1 className="mt-1 text-2xl font-semibold text-[#111827] tracking-tight">Products &amp; policies</h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#6B7280] leading-relaxed">Choose the WorkSphere products your team uses and keep your working practices in one clear place.</p>
+        <p className="mt-2 max-w-2xl text-sm text-[#6B7280] leading-relaxed">Choose the Workspace products your team uses and keep your working practices in one clear place.</p>
       </div>
 
       {error && <Card className="border-[#FCA5A5] bg-[#FEF2F2]"><p className="text-sm text-[#991B1B]">{error}</p></Card>}
