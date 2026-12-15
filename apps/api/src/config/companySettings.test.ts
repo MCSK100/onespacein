@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companySettingsSchema, defaultCompanySettings } from "./companySettings";
+import { companySettingsSchema, defaultCompanySettings } from "./companySettings.js";
 
 describe("company settings validation", () => {
   it("accepts the default Starter workspace configuration", () => {

@@ -3,16 +3,16 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import pinoHttp from "pino-http";
-import { env } from "./config/env";
-import { companySettingsSchema, defaultCompanySettings } from "./config/companySettings";
-import { authenticate, type AuthenticatedRequest } from "./middleware/auth";
+import { env } from "./config/env.js";
+import { companySettingsSchema, defaultCompanySettings } from "./config/companySettings.js";
+import { authenticate, type AuthenticatedRequest } from "./middleware/auth.js";
 import {
   organizationContext,
   requireOrganizationAdmin,
   requireOrganizationPolicy,
   requireOrganizationProduct,
   supabaseAdmin
-} from "./middleware/organization";
+} from "./middleware/organization.js";
 import { z } from "zod";
 
 const app = express();
@@ -492,7 +492,7 @@ app.use((_req, res) => {
 
 export { app };
 
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   app.listen(env.PORT, () => {
     console.log(`Workspace API listening on port ${env.PORT}`);
   });

@@ -1,8 +1,8 @@
 import type { NextFunction, Response } from "express";
 import { createClient } from "@supabase/supabase-js";
-import { env } from "../config/env";
-import { companySettingsSchema } from "../config/companySettings";
-import type { AuthenticatedRequest } from "./auth";
+import { env } from "../config/env.js";
+import { companySettingsSchema } from "../config/companySettings.js";
+import type { AuthenticatedRequest } from "./auth.js";
 
 export const supabaseAdmin = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 

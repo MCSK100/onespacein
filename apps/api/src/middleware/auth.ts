@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { createClient } from "@supabase/supabase-js";
-import { env } from "../config/env";
+import { env } from "../config/env.js";
 
 export interface AuthenticatedRequest extends Request {
   auth?: {
