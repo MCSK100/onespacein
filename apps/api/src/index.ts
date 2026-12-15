@@ -7,6 +7,7 @@ import { env } from "./config/env.js";
 import { companySettingsSchema, defaultCompanySettings } from "./config/companySettings.js";
 import { authenticate, type AuthenticatedRequest } from "./middleware/auth.js";
 import {
+  createUserClient,
   organizationContext,
   requireOrganizationAdmin,
   requireOrganizationPolicy,
@@ -115,7 +116,8 @@ app.post("/api/v1/organizations", authenticate, async (req: AuthenticatedRequest
     return;
   }
 
-  const { data, error } = await supabaseAdmin.rpc("register_organization", {
+  const token = req.headers.authorization?.replace(/^Bearer\s+/i, "") ?? "";
+  const { data, error } = await createUserClient(token).rpc("register_organization", {
     p_name: parsed.data.name,
     p_slug: parsed.data.slug,
     p_settings: parsed.data.settings ?? defaultCompanySettings

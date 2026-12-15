@@ -6,6 +6,17 @@ import type { AuthenticatedRequest } from "./auth.js";
 
 export const supabaseAdmin = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 
+/**
+ * Client carrying the caller's JWT so Postgres auth.uid() resolves to the
+ * signed-in user (register_organization depends on it); the service-role
+ * client has no uid and would fail that check.
+ */
+export function createUserClient(token: string) {
+  return createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    global: { headers: { Authorization: `Bearer ${token}` } }
+  });
+}
+
 export async function organizationContext(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   const organizationId = req.header("x-organization-id");
   if (!organizationId) {

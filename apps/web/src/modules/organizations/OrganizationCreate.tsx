@@ -253,7 +253,7 @@ export default function OrganizationCreate() {
 
         <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-8 border-t border-[#F3F4F6]">
           <p className="text-xs text-[#6B7280]">Your settings are private to your company.</p>
-          <Button disabled={loading} className="px-8">
+          <Button type="submit" disabled={loading} className="px-8">
             {loading ? "Creating workspace…" : "Create company workspace"} <ArrowRight size={16} className="ml-2" />
           </Button>
         </div>
