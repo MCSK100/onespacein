@@ -15,6 +15,21 @@ export interface AuthenticatedRequest extends Request {
     requireManagerApproval: boolean;
     attendanceCheckIn: boolean;
   };
+  companyBranding?: {
+    name: string;
+    tagline: string;
+    primaryColor: string;
+    logoUrl: string;
+  };
+  companyLms?: {
+    welcomeMessage: string;
+    passingScorePercent: number;
+    selfEnrollment: boolean;
+    certificatesEnabled: boolean;
+    gamificationEnabled: boolean;
+    leaderboardEnabled: boolean;
+  };
+  roleKeys?: string[];
 }
 
 const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY);

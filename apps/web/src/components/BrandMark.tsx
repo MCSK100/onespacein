@@ -1,8 +1,8 @@
-/** Product logo (public/logo.svg): graduation cap over an open book on the LMS indigo gradient. */
-export default function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
+/** Product/tenant logo: graduation cap over an open book. Falls back to the default LMS mark. */
+export default function BrandMark({ className = "h-9 w-9", src = "/logo.svg" }: { className?: string; src?: string }) {
   return (
     <img
-      src="/logo.svg"
+      src={src || "/logo.svg"}
       alt=""
       aria-hidden="true"
       draggable={false}

@@ -78,6 +78,8 @@ const learningLinks: LearningLink[] = [
 export default function Dashboard() {
   const organizationId = useWorkspaceStore((state) => state.organizationId);
   const learningEnabled = useWorkspaceStore((state) => state.settings.products.learning);
+  const lms = useWorkspaceStore((state) => state.settings.lms);
+  const brandName = useWorkspaceStore((state) => state.settings.branding.name);
   const [metrics, setMetrics] = useState<Record<string, string | number>>({
     employees: "—",
     openTasks: "—",
@@ -120,6 +122,24 @@ export default function Dashboard() {
           openTasks: (tasksResult.data ?? []).filter((t: { status: string }) => t.status !== "done").length,
         }));
         setError("");
+
+        // Present-today + meetings are best-effort (they need Operations /
+        // Collaboration products); failures keep the "—" placeholder.
+        const [attendanceRes, meetingsRes] = await Promise.allSettled([
+          fetch(`${API_BASE}/attendance/today`, { headers }),
+          fetch(`${API_BASE}/meetings`, { headers }),
+        ]);
+        if (!active) return;
+        setMetrics((prev) => {
+          const next = { ...prev };
+          if (attendanceRes.status === "fulfilled" && attendanceRes.value.ok) {
+            void attendanceRes.value.json().then((r) => { if (active) setMetrics((p) => ({ ...p, presentToday: r.data?.presentCount ?? "—" })); }).catch(() => undefined);
+          }
+          if (meetingsRes.status === "fulfilled" && meetingsRes.value.ok) {
+            void meetingsRes.value.json().then((r) => { if (active) setMetrics((p) => ({ ...p, meetings: Array.isArray(r.data) ? r.data.length : "—" })); }).catch(() => undefined);
+          }
+          return next;
+        });
       } catch (loadError) {
         if (!active) return;
         setError(loadError instanceof Error ? loadError.message : "Could not load workspace overview");
@@ -174,16 +194,22 @@ export default function Dashboard() {
         <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
           <div>
             <p className="flex items-center gap-2 text-sm font-semibold text-white/80 dark:text-black/60">
-              <Sparkles size={16} /> Learning
+              <Sparkles size={16} /> {brandName} Learning
             </p>
             <h2 id="learning-heading" className="mt-2 font-display text-3xl leading-tight tracking-tight">
               Grow a little every day.
             </h2>
             <p className="mt-2 max-w-md text-[15px] leading-relaxed text-white/85 dark:text-black/70">
               {learningEnabled
-                ? "Courses, guided paths and certificates for the whole team — pick up where you left off."
+                ? lms.welcomeMessage
                 : "Training, courses and certificates are one switch away in Products & Policies."}
             </p>
+            {learningEnabled && (lms.gamificationEnabled || lms.leaderboardEnabled) && (
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/25 dark:bg-black/15 dark:ring-black/10">
+                <Sparkles size={13} />
+                {lms.gamificationEnabled && lms.leaderboardEnabled ? "Points and leaderboard on" : lms.gamificationEnabled ? "Points on" : "Leaderboard on"} · pass mark {lms.passingScorePercent}%
+              </p>
+            )}
             <Link
               to={learningEnabled ? "/courses" : "/settings"}
               className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all hover:-translate-y-px hover:shadow-medium active:scale-[0.98] dark:bg-[#14121F] dark:text-primary"
@@ -192,7 +218,7 @@ export default function Dashboard() {
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {learningLinks.map((item) => (
+            {learningLinks.filter((item) => item.to !== "/certificates" || lms.certificatesEnabled).map((item) => (
               <Link
                 key={item.to}
                 to={learningEnabled ? item.to : "/settings"}

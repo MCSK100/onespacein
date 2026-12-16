@@ -7,6 +7,12 @@ import AuthPage from "../modules/auth/AuthPage";
 import OrganizationCreate from "../modules/organizations/OrganizationCreate";
 import CompanySettingsPage from "../modules/organizations/CompanySettingsPage";
 import EmployeesPage from "../modules/people/EmployeesPage";
+import DepartmentsPage from "../modules/people/DepartmentsPage";
+import TasksPage from "../modules/operations/TasksPage";
+import CoursesPage from "../modules/learning/CoursesPage";
+import LmsSettingsPage from "../modules/learning/LmsSettingsPage";
+import RolesPage from "../modules/admin/RolesPage";
+import JoinPage from "../modules/auth/JoinPage";
 import { supabase } from "../lib/supabase";
 import { LandingPage, LegalPage, NotFoundPage, PricingPage } from "../modules/public/PublicPages";
 import { products, type ProductId } from "../lib/productCatalog";
@@ -32,13 +38,19 @@ export default function App() {
       <Route path="/sign-in" element={<PublicOnly><AuthPage mode="sign-in" /></PublicOnly>} />
       <Route path="/sign-up" element={<PublicOnly><AuthPage mode="sign-up" /></PublicOnly>} />
       <Route path="/reset-password" element={<AuthPage mode="reset-password" />} />
+      <Route path="/join" element={<JoinPage />} />
       <Route path="/onboarding" element={<ProtectedRoute><OrganizationCreate /></ProtectedRoute>} />
       <Route element={<ProtectedRoute><AppShell /></ProtectedRoute>}>
         <Route path="/overview" element={<Dashboard />} />
         <Route path="/employees" element={<ProductEnabled product="people"><EmployeesPage /></ProductEnabled>} />
+        <Route path="/departments" element={<ProductEnabled product="people"><DepartmentsPage /></ProductEnabled>} />
+        <Route path="/tasks" element={<ProductEnabled product="operations"><TasksPage /></ProductEnabled>} />
+        <Route path="/courses" element={<ProductEnabled product="learning"><CoursesPage /></ProductEnabled>} />
+        <Route path="/roles" element={<RolesPage />} />
+        <Route path="/lms-settings" element={<LmsSettingsPage />} />
         <Route path="/settings" element={<CompanySettingsPage />} />
         <Route path="/company-settings" element={<CompanySettingsPage />} />
-        {moduleRoutes.filter((module) => module !== "settings" && module !== "employees").map((module) => {
+        {moduleRoutes.filter((module) => !["settings", "employees", "departments", "tasks", "courses", "roles"].includes(module)).map((module) => {
           const product = products.find((entry) => entry.routes.some((route) => route === module));
           const page = <ModulePage title={module} />;
           return <Route key={module} path={`/${module}`} element={product ? <ProductEnabled product={product.id}>{page}</ProductEnabled> : page} />;

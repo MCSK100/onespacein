@@ -18,6 +18,8 @@ function emptySettings(plan: PlanId): CompanySettings {
     plan,
     products: productsForPlan(plan),
     policies: { ...defaultCompanySettings.policies, workWeek: [...defaultCompanySettings.policies.workWeek] },
+    branding: { ...defaultCompanySettings.branding },
+    lms: { ...defaultCompanySettings.lms },
   };
 }
 

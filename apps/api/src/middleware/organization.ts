@@ -58,9 +58,26 @@ export async function organizationContext(req: AuthenticatedRequest, res: Respon
     return;
   }
 
+  const { data: organization, error: orgError } = await supabaseAdmin
+    .from("organizations")
+    .select("status")
+    .eq("id", organizationId)
+    .maybeSingle();
+
+  if (orgError) {
+    res.status(500).json({ success: false, error: { code: "ORGANIZATION_LOOKUP_FAILED", message: "Could not verify organization membership" } });
+    return;
+  }
+  if (!organization || organization.status !== "active") {
+    res.status(403).json({ success: false, error: { code: "ORGANIZATION_INACTIVE", message: "This organization is not active" } });
+    return;
+  }
+
   req.organizationId = organizationId;
   req.companyProducts = parsedSettings.data.products;
   req.companyPolicies = parsedSettings.data.policies;
+  req.companyBranding = parsedSettings.data.branding;
+  req.companyLms = parsedSettings.data.lms;
   next();
 }
 
@@ -84,37 +101,40 @@ export function requireOrganizationPolicy(policy: "attendanceCheckIn") {
   };
 }
 
-export async function requireOrganizationAdmin(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+export async function fetchRoleKeys(organizationId: string | undefined, userId: string | undefined): Promise<string[]> {
+  if (!organizationId || !userId) return [];
   const { data: assignments, error } = await supabaseAdmin
     .from("user_roles")
     .select("role_id")
-    .eq("organization_id", req.organizationId)
-    .eq("user_id", req.auth?.userId);
-
-  if (error) {
-    res.status(500).json({ success: false, error: { code: "ROLE_LOOKUP_FAILED", message: "Could not verify organization permissions" } });
-    return;
-  }
-  if (assignments.length === 0) {
-    res.status(403).json({ success: false, error: { code: "ADMIN_REQUIRED", message: "Organization administrator access is required" } });
-    return;
-  }
+    .eq("organization_id", organizationId)
+    .eq("user_id", userId);
+  if (error || !assignments || assignments.length === 0) return [];
 
   const { data: roles, error: roleError } = await supabaseAdmin
     .from("roles")
     .select("key")
-    .eq("organization_id", req.organizationId)
+    .eq("organization_id", organizationId)
     .in("id", assignments.map((assignment) => assignment.role_id));
+  if (roleError || !roles) return [];
+  return roles.map((role) => role.key);
+}
 
-  if (roleError) {
-    res.status(500).json({ success: false, error: { code: "ROLE_LOOKUP_FAILED", message: "Could not verify organization permissions" } });
-    return;
-  }
-  const isAdmin = roles.some((role) => role.key === "ADMIN");
+function requireRoles(keys: string[], code: string, message: string) {
+  return async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    req.roleKeys = await fetchRoleKeys(req.organizationId, req.auth?.userId);
+    if (!keys.some((key) => req.roleKeys?.includes(key))) {
+      res.status(403).json({ success: false, error: { code, message } });
+      return;
+    }
+    next();
+  };
+}
 
-  if (!isAdmin) {
-    res.status(403).json({ success: false, error: { code: "ADMIN_REQUIRED", message: "Organization administrator access is required" } });
-    return;
-  }
-  next();
+export function requireOrganizationAdmin(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  return requireRoles(["ADMIN"], "ADMIN_REQUIRED", "Organization administrator access is required")(req, res, next);
+}
+
+/** Gate write endpoints to privileged roles (e.g. ADMIN/MANAGER course and employee creation). */
+export function requireOrganizationRoles(...keys: string[]) {
+  return requireRoles(keys, "ROLE_REQUIRED", `This action requires one of these roles: ${keys.join(", ")}`);
 }

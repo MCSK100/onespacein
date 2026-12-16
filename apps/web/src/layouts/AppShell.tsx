@@ -26,6 +26,7 @@ import {
   Route,
   Search,
   Settings2,
+  SlidersHorizontal,
   Sparkles,
   Target,
   TicketCheck,
@@ -43,6 +44,8 @@ import { useWorkspaceStore } from "../stores/workspace";
 import { defaultCompanySettings, parseCompanySettings, products } from "../lib/productCatalog";
 import { ThemeToggle } from "../lib/theme";
 import BrandMark from "../components/BrandMark";
+import { apiRequest } from "../lib/api";
+import { tenantThemeVars } from "../lib/branding";
 import { Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
@@ -76,6 +79,7 @@ const sections = [
     ["learning-paths", "Learning Paths", Route],
     ["assignments", "Assignments", ClipboardList],
     ["certificates", "Certificates", Award],
+    ["lms-settings", "LMS Settings", SlidersHorizontal],
   ]},
   { title: "Collaboration", items: [
     ["meetings", "Meetings", Video],
@@ -117,28 +121,23 @@ export default function AppShell() {
   const [workspaceName, setWorkspaceName] = useState("Personal workspace");
   const [organizations, setOrganizations] = useState<Array<{ id: string; name: string }>>([]);
   const [workspaceError, setWorkspaceError] = useState("");
-  const [chatRooms, setChatRooms] = useState<ChatRoom[]>([
-    { id: "general", name: "General", type: "channel" as const, description: "Company-wide announcements", unreadCount: 0, lastMessage: "Welcome to Workspace Chat!", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "2", name: "Mike Ross", avatar: "MR", online: true }] },
-    { id: "product", name: "Product Team", type: "channel" as const, description: "Product development discussions", unreadCount: 2, lastMessage: "New feature specs posted", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "3", name: "Emily Watson", avatar: "EW", online: false }] },
-    { id: "engineering", name: "Engineering", type: "channel" as const, description: "Technical discussions", unreadCount: 0, lastMessage: "Deploy scheduled for Friday", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "4", name: "Alex Kim", avatar: "AK", online: true }] },
-    { id: "design", name: "Design Crew", type: "channel" as const, description: "UI/UX and branding", unreadCount: 1, lastMessage: "New design system ready", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }, { id: "5", name: "Jordan Lee", avatar: "JL", online: true }] },
-    { id: "dm-sarah", name: "Sarah Chen", type: "direct" as const, description: "Direct message", unreadCount: 3, lastMessage: "Are you free for a quick call?", members: [{ id: "1", name: "Sarah Chen", avatar: "SC", online: true }] },
-  ]);
-  const [activeChatRoomId, setActiveChatRoomId] = useState<string>("general");
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    { id: "1", roomId: "general", text: "Welcome to Workspace Chat! 👋", senderId: "system", senderName: "System", timestamp: "9:00 AM", type: "system" as const },
-    { id: "2", roomId: "general", text: "Hello team! This is our internal chat powered by Workspace.", senderId: "1", senderName: "Sarah Chen", senderAvatar: "SC", timestamp: "9:05 AM", type: "text" as const },
-    { id: "3", roomId: "general", text: "Great to have this integrated directly in the workspace.", senderId: "2", senderName: "Mike Ross", senderAvatar: "MR", timestamp: "9:08 AM", type: "text" as const },
-  ]);
-  const currentUser = { id: "1", name: "Sarah Chen", avatar: "SC" };
+  const [chatRooms, setChatRooms] = useState<ChatRoom[]>([]);
+  const [activeChatRoomId, setActiveChatRoomId] = useState<string | null>(null);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [currentUser, setCurrentUser] = useState({ id: "", name: "Member", avatar: "M" });
   const organizationId = useWorkspaceStore((state) => state.organizationId);
   const setOrganizationId = useWorkspaceStore((state) => state.setOrganizationId);
   const settings = useWorkspaceStore((state) => state.settings);
   const setSettings = useWorkspaceStore((state) => state.setSettings);
   const navigate = useNavigate();
 
+  const branding = settings.branding;
+  const brandName = branding?.name?.trim() ? branding.name : "Workspace";
+  const brandTagline = branding?.tagline?.trim() ? branding.tagline : "Learning hub";
+  const brandLogoSrc = branding?.logoUrl?.trim() ? branding.logoUrl : "/logo.svg";
+
   useEffect(() => {
-    document.title = "Your company workspace — Workspace";
+    document.title = `${brandName} — LMS workspace`;
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
       robots = document.createElement("meta");
@@ -146,7 +145,50 @@ export default function AppShell() {
       document.head.append(robots);
     }
     robots.content = "noindex,nofollow";
+  }, [brandName]);
+
+  // Signed-in user (sidebar footer + chat identity).
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      const user = data.user;
+      if (!user) return;
+      const name = (user.user_metadata?.full_name as string | undefined) || user.email?.split("@")[0] || "Member";
+      const avatar = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "M";
+      setCurrentUser({ id: user.id, name, avatar });
+    });
+    return () => { active = false; };
   }, []);
+
+  // Persisted chat: load rooms when the panel opens (or tenant changes).
+  useEffect(() => {
+    if (!isChatOpen || !organizationId) return;
+    let active = true;
+    void (async () => {
+      const result = await apiRequest<ChatRoom[]>("/chat/rooms", { organizationId });
+      if (!active || result.status !== 200 || !result.json?.data) return;
+      const rooms = result.json.data;
+      setChatRooms(rooms);
+      setActiveChatRoomId((prev) => (prev && rooms.some((r) => r.id === prev) ? prev : rooms[0]?.id ?? null));
+    })();
+    return () => { active = false; };
+  }, [isChatOpen, organizationId]);
+
+  // Load messages for the active room, then refresh quietly every 15s while open.
+  useEffect(() => {
+    if (!isChatOpen || !organizationId || !activeChatRoomId) return;
+    let active = true;
+    async function loadMessages() {
+      const result = await apiRequest<ChatMessage[]>(`/chat/rooms/${activeChatRoomId}/messages`, { organizationId });
+      if (!active || result.status !== 200 || !result.json?.data) return;
+      setChatMessages(result.json.data);
+    }
+    void loadMessages();
+    const timer = window.setInterval(() => void loadMessages(), 15_000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [isChatOpen, organizationId, activeChatRoomId]);
 
   useEffect(() => {
     try {
@@ -260,10 +302,10 @@ export default function AppShell() {
     }),
   })).filter((section) => section.items.length > 0);
 
-  function handleSendMessage(text: string) {
-    if (!text.trim()) return;
-    const newMessage: ChatMessage = {
-      id: Date.now().toString(),
+  async function handleSendMessage(text: string) {
+    if (!text.trim() || !activeChatRoomId || !organizationId) return;
+    const optimistic: ChatMessage = {
+      id: `local-${Date.now()}`,
       roomId: activeChatRoomId,
       text,
       senderId: currentUser.id,
@@ -272,17 +314,22 @@ export default function AppShell() {
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       type: "text",
     };
-    setChatMessages((prev) => [...prev, newMessage]);
-    setChatRooms((prev) => prev.map((room) => {
-      if (room.id === activeChatRoomId) {
-        return { ...room, lastMessage: text, unreadCount: 0 };
-      }
-      return room;
-    }));
+    setChatMessages((prev) => [...prev, optimistic]);
+    setChatRooms((prev) => prev.map((room) => (room.id === activeChatRoomId ? { ...room, lastMessage: text, unreadCount: 0 } : room)));
+    const result = await apiRequest<ChatMessage>(`/chat/rooms/${activeChatRoomId}/messages`, {
+      method: "POST",
+      organizationId,
+      body: { text },
+    });
+    if (result.status === 201 && result.json?.data) {
+      const saved = result.json.data;
+      setChatMessages((prev) => prev.map((m) => (m.id === optimistic.id ? saved : m)));
+    }
+    // On failure (e.g. chat tables not migrated yet) the local copy stays visible for this session.
   }
 
   return (
-    <div className="app-shell min-h-screen bg-canvas font-sans text-ink">
+    <div className="app-shell min-h-screen bg-canvas font-sans text-ink" style={tenantThemeVars(branding)}>
       {mobileOpen && (
         <button aria-label="Close navigation" className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
@@ -292,11 +339,11 @@ export default function AppShell() {
         {/* Brand */}
         <div className={`flex h-16 items-center gap-2 px-3 ${collapsed ? "justify-center" : "justify-between"}`}>
           <div className="flex min-w-0 items-center gap-2.5 overflow-hidden">
-            <BrandMark className="h-9 w-9" />
+            <BrandMark className="h-9 w-9" src={brandLogoSrc} />
             {!collapsed && (
               <span className="min-w-0 leading-tight">
-                <span className="block truncate text-[15px] font-bold tracking-tight text-ink">Workspace</span>
-                <span className="block truncate text-[11px] text-faint">Learning hub</span>
+                <span className="block truncate text-[15px] font-bold tracking-tight text-ink">{brandName}</span>
+                <span className="block truncate text-[11px] text-faint">{brandTagline}</span>
               </span>
             )}
           </div>
@@ -470,8 +517,8 @@ export default function AppShell() {
               <Menu size={19} />
             </button>
             <span className="flex items-center gap-2">
-              <BrandMark className="h-8 w-8" />
-              <span className="text-[15px] font-bold tracking-tight text-ink">Workspace</span>
+              <BrandMark className="h-8 w-8" src={brandLogoSrc} />
+              <span className="text-[15px] font-bold tracking-tight text-ink">{brandName}</span>
             </span>
           </div>
           <ThemeToggle collapsed />
