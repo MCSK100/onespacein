@@ -5,6 +5,7 @@ import { defaultCompanySettings, plans, products, productsForPlan, type CompanyS
 import { supabase } from "../../lib/supabase";
 import { useWorkspaceStore } from "../../stores/workspace";
 import { Button, Input, Badge } from "@worksphere/ui";
+import BrandMark from "../../components/BrandMark";
 
 const weekdays = [
   ["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"],
@@ -109,7 +110,7 @@ export default function OrganizationCreate() {
       <header className="border-b border-line bg-surface px-4 py-4">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-ink font-bold tracking-tight">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-white text-xs font-black dark:text-[#14121F]">W</div>
+            <BrandMark className="h-8 w-8" />
             Workspace
           </Link>
           <div className="flex items-center gap-2 text-xs font-medium text-sub">

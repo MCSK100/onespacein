@@ -42,6 +42,7 @@ import { supabase } from "../lib/supabase";
 import { useWorkspaceStore } from "../stores/workspace";
 import { defaultCompanySettings, parseCompanySettings, products } from "../lib/productCatalog";
 import { ThemeToggle } from "../lib/theme";
+import BrandMark from "../components/BrandMark";
 import { Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
@@ -291,7 +292,7 @@ export default function AppShell() {
         {/* Brand */}
         <div className={`flex h-16 items-center gap-2 px-3 ${collapsed ? "justify-center" : "justify-between"}`}>
           <div className="flex min-w-0 items-center gap-2.5 overflow-hidden">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-primary font-display text-lg font-bold leading-none text-white shadow-sm dark:text-[#14121F]">W</span>
+            <BrandMark className="h-9 w-9" />
             {!collapsed && (
               <span className="min-w-0 leading-tight">
                 <span className="block truncate text-[15px] font-bold tracking-tight text-ink">Workspace</span>
@@ -469,7 +470,7 @@ export default function AppShell() {
               <Menu size={19} />
             </button>
             <span className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-display text-base font-bold text-white dark:text-[#14121F]">W</span>
+              <BrandMark className="h-8 w-8" />
               <span className="text-[15px] font-bold tracking-tight text-ink">Workspace</span>
             </span>
           </div>

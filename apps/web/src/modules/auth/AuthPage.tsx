@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { BriefcaseBusiness, Eye, EyeOff, ShieldCheck, Users } from "lucide-react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import BrandMark from "../../components/BrandMark";
 import { plans } from "../../lib/productCatalog";
 
 type AuthMode = "sign-in" | "sign-up" | "reset-password";
@@ -119,7 +120,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
       {/* Brand panel */}
       <aside className="graph-paper-dark sticky top-0 hidden h-screen w-[44%] flex-col justify-between bg-[#111111] p-10 text-white lg:flex xl:p-14">
         <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white text-sm font-bold">W</span>
+          <BrandMark className="h-8 w-8" />
           Workspace
         </Link>
         <div>
@@ -151,7 +152,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
       <section className="flex flex-1 items-center justify-center px-5 py-16 sm:px-10">
         <div className="w-full max-w-[400px]">
           <Link to="/" className="mb-10 flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#111111] lg:hidden">
-            <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#111111] text-sm font-bold">W</span>
+            <BrandMark className="h-8 w-8" />
             Workspace
           </Link>
 

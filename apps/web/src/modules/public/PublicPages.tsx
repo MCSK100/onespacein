@@ -3,6 +3,7 @@ import { Check, ChevronDown, Mail, Pause, Play, ShieldCheck } from "lucide-react
 import { Link } from "react-router-dom";
 import { plans, products, productsForPlan, type ProductId } from "../../lib/productCatalog";
 import HeroCanvas from "./HeroCanvas";
+import BrandMark from "../../components/BrandMark";
 
 /*
   Public pages. Kind: software. Deal: hero centred, palette white-link-blue,
@@ -40,7 +41,7 @@ function Seo({ title, description }: { title: string; description: string }) {
 function Brand({ className }: { className?: string }) {
   return (
     <Link to="/" className={`public-brand ${className ?? ""}`}>
-      <span className="public-brand-mark">W</span>
+      <BrandMark className="h-8 w-8" />
       Workspace
     </Link>
   );
@@ -544,7 +545,7 @@ function WorkspaceWindow() {
       <div className="flex">
         <aside className="hidden w-56 shrink-0 flex-col border-r border-[#111111]/10 p-4 sm:flex">
           <p className="flex items-center gap-2.5 px-2 pb-4 pt-1 text-[15px] font-semibold text-[#111111]">
-            <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] text-[11px] font-bold">W</span>
+            <BrandMark className="h-7 w-7" />
             Workspace
           </p>
           <nav className="flex flex-col gap-1 text-sm" aria-label="Preview views">
