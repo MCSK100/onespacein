@@ -89,12 +89,12 @@ function PublicOnly({ children }: { children: ReactNode }) {
 
 function RouteLoading() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#F7F8FC] text-sm text-[#747B91] dark:bg-[#101522]">
+    <main className="grid min-h-screen place-items-center bg-canvas font-sans text-sm text-sub">
       Loading Workspace…
     </main>
   );
 }
 
 function RouteError() {
-  return <main className="grid min-h-screen place-items-center bg-[#F7F8F5] px-5 text-center text-sm text-[#748077]">Could not verify your session. Refresh the page or try again.</main>;
+  return <main className="grid min-h-screen place-items-center bg-canvas px-5 text-center font-sans text-sm text-sub">Could not verify your session. Refresh the page or try again.</main>;
 }

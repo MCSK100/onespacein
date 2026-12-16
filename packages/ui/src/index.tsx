@@ -2,29 +2,32 @@ import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { Fragment, useState } from "react";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// Design tokens — light "creator done" theme
+// Design tokens
+// Colors are semantic utilities backed by CSS variables in the web app
+// (see apps/web/src/styles.css), so light/dark comes from the `.dark` class.
+// Utilities used here: bg-canvas, bg-surface, bg-raised, bg-raised2, text-ink,
+// text-sub, text-faint, border-line, bg-primary, bg-primary-soft, text-primary.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export const worksphereTokens = {
   // Backgrounds
-  background: "#FAFAF9",
+  background: "#F6F7FB",
   surface: "#FFFFFF",
-  surfaceSecondary: "#F4F5F5",
+  surfaceSecondary: "#F1F2F8",
 
   // Text
-  text: "#111827",
-  textSecondary: "#4B5563",
-  mutedText: "#9CA3AF",
+  text: "#171A26",
+  textSecondary: "#5B6274",
+  mutedText: "#8A91A6",
   inverseText: "#FFFFFF",
 
   // Borders
-  border: "#E5E7EB",
-  borderLight: "#F3F4F6",
+  border: "#E3E6EF",
 
-  // Brand — sophisticated green/slate
-  primary: "#1A4BE0",      // deep teal-green
-  primaryHover: "#143C9E",
-  primaryLight: "#CCFBF1",
+  // Brand — LMS indigo
+  primary: "#5B5CE2",
+  primaryHover: "#4A4BC4",
+  primaryLight: "#EEEEFF",
   secondary: "#374151",
 
   // Accents
@@ -33,24 +36,15 @@ export const worksphereTokens = {
   accentGreen: "#16A34A",
   accentRed: "#DC2626",
 
-  // Shadows
-  shadowSm: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-  shadow: "0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06)",
-  shadowMd: "0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07)",
-  shadowLg: "0 20px 25px -5px rgb(0 0 0 / 0.07), 0 8px 10px -6px rgb(0 0 0 / 0.07)",
-
-  // Radii
   radiusSm: "0.375rem",
   radius: "0.5rem",
   radiusMd: "0.75rem",
   radiusLg: "1rem",
   radiusFull: "9999px",
 
-  // Transitions
   transitionFast: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
   transitionBase: "200ms cubic-bezier(0.4, 0, 0.2, 1)",
 
-  // Breakpoints (Tailwind-compatible)
   sm: "640px",
   md: "768px",
   lg: "1024px",
@@ -78,12 +72,12 @@ export function Button({
   asChild?: boolean;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
   const variants: Record<string, string> = {
-    primary: `bg-[#1A4BE0] text-white hover:bg-[#143C9E] shadow-sm`,
-    secondary: `bg-[#374151] text-white hover:bg-[#4B5563]`,
-    outline: `border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]`,
-    ghost: `bg-transparent text-[#4B5563] hover:bg-[#F3F4F6]`,
+    primary: `bg-primary text-white shadow-sm hover:bg-primary-hover dark:text-[#14121F] dark:font-bold`,
+    secondary: `bg-raised2 text-ink hover:bg-raised`,
+    outline: `border border-line bg-surface text-ink shadow-sm hover:bg-raised`,
+    ghost: `bg-transparent text-sub hover:bg-raised hover:text-ink`,
     danger: `bg-[#DC2626] text-white hover:bg-[#B91C1C]`,
   };
   const sizes: Record<string, string> = {
@@ -116,10 +110,10 @@ export function Card({
   className = "",
   padding = "p-6",
   hover = false,
-}: { children?: ReactNode; className?: string; padding?: "p-4" | "p-5" | "p-6" | "p-8" | "p-10"; hover?: boolean }) {
+}: { children?: ReactNode; className?: string; padding?: "p-0" | "p-3" | "p-4" | "p-5" | "p-6" | "p-8" | "p-10"; hover?: boolean }) {
   return (
     <div
-      className={`rounded-xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-200 ${hover ? "hover:shadow-md hover:border-[#1A4BE0]" : ""} ${padding} ${className}`}
+      className={`rounded-2xl border border-line bg-surface shadow-soft transition-all duration-200 ${hover ? "hover:shadow-medium hover:-translate-y-px" : ""} ${padding} ${className}`}
     >
       {children}
     </div>
@@ -132,41 +126,34 @@ export function Badge({
   variant = "default",
 }: { children?: ReactNode; className?: string; variant?: "default" | "secondary" | "success" | "warning" | "destructive" }) {
   const variants: Record<string, string> = {
-    default: "bg-[#F3F4F6] text-[#4B5563]",
-    secondary: "bg-[#E5E7EB] text-[#374151]",
-    success: "bg-[#EEF2FE] text-[#16A34A]",
-    warning: "bg-[#FEF3C7] text-[#B45309]",
-    destructive: "bg-[#FEF2F2] text-[#DC2626]",
+    default: "bg-raised2 text-sub",
+    secondary: "bg-raised text-sub",
+    success: "bg-[#EEF2FE] text-[#15803D] dark:bg-emerald-500/15 dark:text-emerald-300",
+    warning: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+    destructive: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
   };
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${variants[variant]} ${className}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${variants[variant]} ${className}`}>
       {children}
     </span>
   );
 }
 
+const fieldClass =
+  "flex w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink shadow-sm transition-colors placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary disabled:bg-raised disabled:text-faint";
+
 export function Input({
   className = "",
   ...props
 }: ComponentProps<"input">) {
-  return (
-    <input
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
-      {...props}
-    />
-  );
+  return <input className={`${fieldClass} ${className}`} {...props} />;
 }
 
 export function Textarea({
   className = "",
   ...props
 }: ComponentProps<"textarea">) {
-  return (
-    <textarea
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] ${className}`}
-      {...props}
-    />
-  );
+  return <textarea className={`${fieldClass} ${className}`} {...props} />;
 }
 
 export function Select({
@@ -176,7 +163,7 @@ export function Select({
 }: ComponentProps<"select">) {
   return (
     <select
-      className={`flex w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF] appearance-none ${className}`}
+      className={`flex w-full appearance-none rounded-xl border border-line bg-surface px-3 py-2 text-ink shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary ${className}`}
       {...props}
     >
       {children}
@@ -186,7 +173,7 @@ export function Select({
 
 export function Label({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
-    <label className={`flex items-center gap-1.5 text-sm font-medium text-[#111827] ${className}`}>{children}</label>
+    <label className={`flex items-center gap-1.5 text-sm font-medium text-ink ${className}`}>{children}</label>
   );
 }
 
@@ -198,8 +185,8 @@ export function Avatar({
 }: { src?: string; alt?: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const sizes: Record<string, string> = { sm: "h-7 w-7 text-xs", md: "h-9 w-9 text-sm", lg: "h-12 w-12 text-base" };
   return (
-    <div className={`flex shrink-0 rounded-full border border-[#E5E7EB] bg-[#E5E7EB] text-[#4B5563] font-medium flex-shrink-0 items-center justify-center ${sizes[size]} ${className}`}>
-      {src ? <img src={src} alt={alt ?? ""} className="object-cover h-full w-full rounded-full" /> : alt?.charAt(0).toUpperCase()}
+    <div className={`grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-raised2 font-semibold text-sub ${sizes[size]} ${className}`}>
+      {src ? <img src={src} alt={alt ?? ""} className="h-full w-full object-cover" /> : alt?.charAt(0).toUpperCase()}
     </div>
   );
 }
@@ -207,12 +194,9 @@ export function Avatar({
 export function Tabs({
   children,
   className = "",
-  defaultValue,
-  onValueChange,
-  value,
 }: { children?: ReactNode; className?: string; defaultValue?: string; onValueChange?: (value: string) => void; value?: string }) {
   return (
-    <div className={`flex items-center justify-center rounded-lg border border-transparent p-1 text-sm font-medium ${className}`}>
+    <div className={`inline-flex items-center gap-1 rounded-xl border border-line bg-raised2 p-1 text-sm font-medium ${className}`}>
       {children}
     </div>
   );
@@ -224,37 +208,35 @@ export function TabsTrigger({
   selected = false,
 }: { children?: ReactNode; className?: string; selected?: boolean }) {
   return (
-    <button className={`rounded-md px-3 py-1.5 text-sm transition-colors ${selected ? "bg-[#1A4BE0] text-white" : "text-[#6B7280] hover:bg-[#F3F4F6]" } ${className}`}>
+    <button className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${selected ? "bg-surface text-ink shadow-sm" : "text-sub hover:text-ink"} ${className}`}>
       {children}
     </button>
   );
 }
 
 export function TabsContent({ children, className = "" }: { children?: ReactNode; className?: string }) {
-  return <div className={`mt-2 text-sm text-[#4B5563] ${className}`}>{children}</div>;
+  return <div className={`mt-2 text-sm text-sub ${className}`}>{children}</div>;
 }
 
 export function Separator({ className = "" }: { className?: string }) {
-  return <div className={`h-[1px] w-full bg-[#E5E7EB] ${className}`} />;
+  return <div className={`h-px w-full bg-line ${className}`} />;
 }
 
 export function Kbd({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
-    <span className={`inline-flex items-center rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-1.5 py-[0.25ex] text-[0.75rem] font-medium font-mono shadow-[0_0_0_1px_rgb(0_0_0_/_5%)] ${className}`}>
+    <span className={`inline-flex items-center rounded-md border border-line bg-raised px-1.5 py-[0.25ex] font-mono text-[0.75rem] font-medium text-sub shadow-sm ${className}`}>
       {children}
     </span>
   );
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return (
-    <div className={`animate-pulse rounded-md bg-[#F3F4F6] ${className}`} />
-  );
+  return <div className={`animate-pulse rounded-md bg-raised2 ${className}`} />;
 }
 
 export function Spinner({ className = "" }: { className?: string }) {
   return (
-    <svg className={`animate-spin h-5 w-5 text-[#1A4BE0] ${className}`} viewBox="0 0 24 24">
+    <svg className={`animate-spin h-5 w-5 text-primary ${className}`} viewBox="0 0 24 24">
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
     </svg>
@@ -281,10 +263,10 @@ export function SectionHeading({
   className = "",
 }: { children?: ReactNode; kicker?: string; title?: string; description?: string; className?: string }) {
   return (
-    <div className={`flex flex-col gap-1.5 text-center sm:text-left max-w-3xl mx-auto ${className}`}>
-      {kicker && <span className="text-xs font-semibold tracking-wider text-[#1A4BE0] uppercase">{kicker}</span>}
-      {title && <h2 className="text-3xl sm:text-4xl font-serif text-[#111827] tracking-tight">{title}</h2>}
-      {description && <p className="text-[#4B5563] leading-relaxed">{description}</p>}
+    <div className={`flex flex-col gap-1 text-left ${className}`}>
+      {kicker && <span className="text-sm font-semibold text-primary">{kicker}</span>}
+      {title && <h2 className="text-xl font-bold tracking-tight text-ink">{title}</h2>}
+      {description && <p className="text-sm leading-relaxed text-sub">{description}</p>}
       {children}
     </div>
   );
@@ -319,25 +301,34 @@ export function StatCard({
   value,
   label,
   delta,
+  hint,
+  accentClassName = "bg-primary-soft text-primary",
+  className = "",
   icon: Icon,
   trend = "up",
-}: { value: string | number; label: string; delta?: string; icon?: React.ComponentType<any>; trend?: "up" | "down" | "neutral" }) {
+}: { value: string | number; label: string; delta?: string; hint?: string; accentClassName?: string; className?: string; icon?: ComponentType<{ size?: number; className?: string }>; trend?: "up" | "down" | "neutral" }) {
   const trendColors: Record<string, string> = {
-    up: "text-[#16A34A]",
-    down: "text-[#DC2626]",
-    neutral: "text-[#6B7280]",
+    up: "text-emerald-600 dark:text-emerald-400",
+    down: "text-red-600 dark:text-red-400",
+    neutral: "text-faint",
   };
   return (
-    <Card padding="p-5" hover>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-[#6B7280]">{label}</p>
-          <p className="mt-1 text-2xl font-bold text-[#111827]">{value}</p>
-          {delta && <p className={`mt-1 text-xs font-medium flex items-center gap-1 ${trendColors[trend]}`}>
-            {trend === "up" ? "▲" : trend === "down" ? "▼" : "—"} {delta}
-          </p>}
+    <Card padding="p-5" hover className={className}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium leading-tight text-sub">{label}</p>
+          <p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums tracking-tight text-ink">{value}</p>
+          {(delta || hint) && (
+            <p className={`mt-2 text-xs font-medium leading-snug ${delta ? trendColors[trend] : "text-faint"}`}>
+              {delta ? <>{trend === "up" ? "▲" : trend === "down" ? "▼" : "—"} {delta}</> : hint}
+            </p>
+          )}
         </div>
-        {Icon && <Icon className="h-8 w-8 text-[#1A4BE0]/20" />}
+        {Icon && (
+          <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${accentClassName}`}>
+            <Icon size={20} />
+          </span>
+        )}
       </div>
     </Card>
   );
@@ -348,37 +339,39 @@ export function EmptyState({
   description,
   action,
   icon: Icon,
-}: { title: string; description?: string; action?: ReactNode; icon?: React.ComponentType<any> }) {
+}: { title: string; description?: string; action?: ReactNode; icon?: ComponentType<{ size?: number; className?: string }> }) {
   return (
-    <Card padding="p-10">
-      <div className="flex flex-col items-center justify-center text-center">
-        {Icon && <Icon className="mb-4 h-12 w-12 text-[#9CA3AF]" />}
-        <h3 className="text-lg font-semibold text-[#111827]">{title}</h3>
-        {description && <p className="mt-2 text-[#6B7280]">{description}</p>}
-        {action && <div className="mt-6">{action}</div>}
-      </div>
-    </Card>
+    <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
+      {Icon && (
+        <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-raised2 text-faint">
+          <Icon size={22} />
+        </span>
+      )}
+      <h3 className="text-base font-semibold text-ink">{title}</h3>
+      {description && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-sub">{description}</p>}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
   );
 }
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // Navigation
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export function Breadcrumb({
   items,
   className = "",
 }: { items: Array<{ label: string; href?: string }>; className?: string }) {
   return (
-    <nav className={`flex items-center gap-2 text-xs text-[#6B7280] ${className}`} aria-label="Breadcrumb">
+    <nav className={`flex items-center gap-2 text-xs text-faint ${className}`} aria-label="Breadcrumb">
       {items.map((item, index) => (
         <Fragment key={item.label}>
           {item.href ? (
-            <a href={item.href} className="hover:text-[#1A4BE0] transition-colors">
+            <a href={item.href} className="transition-colors hover:text-primary">
               {item.label}
             </a>
           ) : (
-            <span>{item.label}</span>
+            <span className="font-medium text-sub">{item.label}</span>
           )}
           {index < items.length - 1 && <span className="mx-1">/</span>}
         </Fragment>
@@ -394,19 +387,22 @@ export function SearchInput({
 }: { placeholder?: string; className?: string } & ComponentProps<"input">) {
   return (
     <div className={`relative ${className}`}>
+      <svg className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
       <input
         type="search"
         placeholder={placeholder}
-        className="w-full rounded-lg border border-[#E5E7EB] bg-white pl-10 pr-3 py-2 text-sm text-[#111827] shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] focus:border-[#1A4BE0]"
+        className="w-full rounded-xl border border-line bg-surface py-2 pl-10 pr-3 text-sm text-ink shadow-sm transition-colors placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
         {...props}
       />
     </div>
   );
 }
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// Internal Chat (Zoho Cliq style)
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Internal Chat
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export interface ChatMessage {
   id: string;
@@ -456,58 +452,51 @@ export function ChatWindow({
   }
 
   return (
-    <div className="flex h-full w-full bg-white border-l border-[#E5E7EB]">
+    <div className="flex h-full w-full border-l border-line bg-surface">
       {/* Rooms list */}
-      <div className="w-80 border-r border-[#E5E7EB] bg-[#FAFAF9] flex flex-col">
-        <div className="flex items-center gap-3 px-4 py-4 border-b border-[#E5E7EB]">
-          <div className="h-8 w-8 rounded-full bg-[#1A4BE0] flex items-center justify-center text-white text-xs font-bold">
+      <div className="flex w-72 shrink-0 flex-col border-r border-line bg-canvas sm:w-80">
+        <div className="flex items-center gap-3 border-b border-line px-4 py-4">
+          <div className="grid h-8 w-8 place-items-center rounded-full bg-primary text-xs font-bold text-white dark:text-[#14121F]">
             C
           </div>
-          <div>
-            <p className="text-xs font-semibold text-[#111827]">Workspace Chat</p>
-            <p className="text-[10px] text-[#6B7280]">Team collaboration</p>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-semibold text-ink">Workspace Chat</p>
+            <p className="text-[11px] text-sub">Team collaboration</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-3 py-2 border-b border-[#E5E7EB]">
-          <div className="relative w-full">
-            <input
-              type="text"
-              placeholder="Search conversations"
-              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs text-[#111827] pl-8 focus:outline-none focus:ring-1 focus:ring-[#1A4BE0]"
-            />
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]">
-              <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-          </div>
+        <div className="border-b border-line px-3 py-2">
+          <input
+            type="text"
+            placeholder="Search conversations"
+            className="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-xs text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-primary"
+          />
         </div>
-        <div className="flex-1 overflow-y-auto p-2">
+        <div className="nice-scroll flex-1 overflow-y-auto p-2">
           {rooms.map((room) => (
             <button
               key={room.id}
               onClick={() => onSelectRoom(room.id)}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                 activeRoomId === room.id
-                  ? "bg-[#EEF2FE] text-[#1A4BE0] font-medium"
-                  : "text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+                  ? "bg-primary-soft font-medium text-primary"
+                  : "text-sub hover:bg-raised hover:text-ink"
               }`}
             >
-              <div className={`h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-bold ${
-                room.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#1A4BE0]/10 text-[#1A4BE0]"
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
+                room.type === "direct" ? "bg-raised2 text-sub" : "bg-primary-soft text-primary"
               }`}>
                 {room.members?.[0]?.avatar?.charAt(0).toUpperCase() || room.name.charAt(0).toUpperCase()}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-[#111827] truncate">{room.name}</p>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xs font-medium text-ink">{room.name}</span>
                 {room.lastMessage && (
-                  <p className="text-[10px] text-[#6B7280] truncate line-clamp-1">{room.lastMessage}</p>
+                  <span className="block truncate text-[11px] text-sub">{room.lastMessage}</span>
                 )}
-              </div>
+              </span>
               {room.unreadCount > 0 && (
-                <div className="h-5 w-5 rounded-full bg-[#1A4BE0] flex items-center justify-center text-[10px] text-white font-bold">
+                <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-white dark:text-[#14121F]">
                   {room.unreadCount}
-                </div>
+                </span>
               )}
             </button>
           ))}
@@ -515,18 +504,17 @@ export function ChatWindow({
       </div>
 
       {/* Chat area */}
-      <div className="flex-1 flex flex-col bg-[#FAFAF9]">
-        {/* Header */}
-        <div className="flex items-center gap-3 px-5 py-3 border-b border-[#E5E7EB] bg-white">
-          <div className="flex items-center gap-2">
-            <div className={`h-7 w-7 rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-bold ${
-              activeRoom?.type === "direct" ? "bg-[#F3F4F6] text-[#6B7280]" : "bg-[#1A4BE0]/10 text-[#1A4BE0]"
+      <div className="flex min-w-0 flex-1 flex-col bg-surface">
+        <div className="flex items-center gap-3 border-b border-line bg-surface px-5 py-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
+              activeRoom?.type === "direct" ? "bg-raised2 text-sub" : "bg-primary-soft text-primary"
             }`}>
               {activeRoom?.name.charAt(0).toUpperCase() || "?"}
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[#111827]">{activeRoom?.name || "Select a conversation"}</p>
-              <p className="text-[10px] text-[#6B7280]">
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-ink">{activeRoom?.name || "Select a conversation"}</p>
+              <p className="text-[11px] text-sub">
                 {activeRoom ? (
                   activeRoom.type === "direct"
                     ? activeRoom.members?.filter((m) => m.online).length === activeRoom.members?.length
@@ -537,59 +525,53 @@ export function ChatWindow({
               </p>
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-[#16A34A]" />
-            <span className="text-[10px] text-[#6B7280]">Online</span>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="text-[11px] text-sub">Online</span>
           </div>
         </div>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="nice-scroll flex-1 space-y-4 overflow-y-auto p-4">
           {roomMessages.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-center">
-              <div className="h-12 w-12 rounded-full bg-[#E5E7EB] flex items-center justify-center text-[#9CA3AF] mb-3">
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <span className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-raised2 text-faint">
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8-1.152 0-2.243-.192-3.256-.538L3 21l1.538-3.744C3.65 16.243 3 14.177 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
-              </div>
-              <p className="text-sm text-[#6B7280]">No messages yet. Start the conversation.</p>
+              </span>
+              <p className="text-sm text-sub">No messages yet. Start the conversation.</p>
             </div>
           ) : (
             roomMessages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex ${
-                  msg.senderId === currentUser.id ? "justify-end" : "justify-start"
-                }`}
+                className={`flex ${msg.senderId === currentUser.id ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm ${
+                  className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${
                     msg.senderId === currentUser.id
-                      ? "bg-[#1A4BE0] text-white rounded-tr-none"
-                      : "bg-[#E5E7EB] text-[#111827] rounded-tl-none"
+                      ? "rounded-tr-md bg-primary text-white dark:text-[#14121F]"
+                      : "rounded-tl-md bg-raised text-ink"
                   }`}
                 >
-                  <div className="flex items-center gap-2 mb-0.5">
+                  <div className="mb-0.5 flex items-center gap-2">
                     {msg.senderId !== currentUser.id && (
-                      <span className="text-[10px] font-semibold text-[#6B7280]">
-                        {msg.senderName}
-                      </span>
+                      <span className="text-[11px] font-semibold text-sub">{msg.senderName}</span>
                     )}
-                    <span className={`text-[10px] ${msg.senderId === currentUser.id ? "text-white/60" : "text-[#9CA3AF]"}`}>
+                    <span className={`text-[10px] ${msg.senderId === currentUser.id ? "text-white/60 dark:text-black/50" : "text-faint"}`}>
                       {msg.timestamp}
                     </span>
                   </div>
-                  <p>{msg.text}</p>
+                  <p className="break-words">{msg.text}</p>
                 </div>
               </div>
             ))
           )}
         </div>
 
-        {/* Composer */}
-        <div className="border-t border-[#E5E7EB] bg-white p-3">
+        <div className="border-t border-line bg-surface p-3">
           <div className="flex items-center gap-2">
-            <button className="h-9 w-9 rounded-lg bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB] transition-colors flex items-center justify-center">
+            <button className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-sub transition-colors hover:text-ink" aria-label="Attach a file">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -606,7 +588,7 @@ export function ChatWindow({
                   sendDraft();
                 }
               }}
-              className="flex-1 h-9 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm text-[#111827] focus:outline-none focus:ring-1 focus:ring-[#1A4BE0] disabled:bg-[#F3F4F6] disabled:text-[#9CA3AF]"
+              className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 py-2 text-sm text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-primary disabled:bg-raised disabled:text-faint"
               disabled={!activeRoomId}
             />
             <button
@@ -614,7 +596,7 @@ export function ChatWindow({
               aria-label="Send message"
               onClick={sendDraft}
               disabled={!activeRoomId || !draft.trim()}
-              className="h-9 w-9 rounded-lg bg-[#1A4BE0] text-white hover:bg-[#143C9E] disabled:bg-[#E5E7EB] disabled:text-[#9CA3AF] disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-raised2 disabled:text-faint dark:text-[#14121F]"
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -631,20 +613,22 @@ export function ChatButton({ onToggle, open }: { onToggle: () => void; open: boo
   return (
     <button
       onClick={onToggle}
-      className={`fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full shadow-large transition-all duration-200 flex items-center justify-center ${
-        open ? "bg-[#143C9E]" : "bg-[#1A4BE0]"
-      } text-white`}
+      aria-label={open ? "Close chat" : "Open chat"}
+      aria-expanded={open}
+      className={`fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full text-white shadow-large transition-all duration-200 hover:-translate-y-0.5 ${
+        open ? "bg-primary-hover dark:text-[#14121F]" : "bg-primary dark:text-[#14121F]"
+      }`}
     >
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={2}
-          d="M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8-1.152 0-2.243-.192-3.256-.538L3 21l1.538-3.744C3.65 16.243 3 14.177 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
         />
       </svg>
       {open && (
-        <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-[#DC2626] border-2 border-white"></span>
+        <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-surface bg-red-500"></span>
       )}
     </button>
   );

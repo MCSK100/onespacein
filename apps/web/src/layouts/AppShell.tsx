@@ -1,90 +1,118 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import {
+  Activity,
   AlertCircle,
+  Award,
   BarChart3,
   BriefcaseBusiness,
+  Building2,
+  CalendarCheck,
   CalendarDays,
-  CheckSquare2,
-  CircleGauge,
+  ChevronsLeft,
+  ChevronsRight,
+  ClipboardList,
+  FileText,
+  FolderKanban,
   GraduationCap,
+  LayoutDashboard,
   LayoutGrid,
+  Link2,
+  ListChecks,
+  LogOut,
   Megaphone,
   Menu,
+  Network,
+  Route,
   Search,
   Settings2,
+  Sparkles,
+  Target,
   TicketCheck,
+  Timer,
+  TrendingUp,
+  UserPlus,
   Users,
+  UsersRound,
   Video,
   X,
-  LogOut,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useWorkspaceStore } from "../stores/workspace";
 import { defaultCompanySettings, parseCompanySettings, products } from "../lib/productCatalog";
-import { Badge, Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
+import { ThemeToggle } from "../lib/theme";
+import { Avatar, ChatWindow, ChatButton, type ChatMessage, type ChatRoom } from "@worksphere/ui";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1").replace(/\/+$/, "");
+const SIDEBAR_KEY = "worksphere-sidebar-collapsed";
 
 const sections = [
-  { title: "WORKSPACE", items: [
-    ["overview", "Overview", CircleGauge],
-    ["activity", "Activity Feed", LayoutGrid],
+  { title: "Workspace", items: [
+    ["overview", "Overview", LayoutDashboard],
+    ["activity", "Activity Feed", Activity],
     ["calendar", "Calendar", CalendarDays],
     ["announcements", "Announcements", Megaphone],
   ]},
-  { title: "PEOPLE", items: [
+  { title: "People", items: [
     ["employees", "Employees", Users],
-    ["departments", "Departments", BriefcaseBusiness],
-    ["teams", "Teams", LayoutGrid],
-    ["organization-chart", "Organization Chart", BarChart3],
-    ["employee-onboarding", "Onboarding", CheckSquare2],
+    ["departments", "Departments", Building2],
+    ["teams", "Teams", UsersRound],
+    ["organization-chart", "Organization Chart", Network],
+    ["employee-onboarding", "Onboarding", UserPlus],
   ]},
-  { title: "OPERATIONS", items: [
-    ["attendance", "Attendance", CheckSquare2],
+  { title: "Operations", items: [
+    ["attendance", "Attendance", CalendarCheck],
     ["leave", "Leave Management", CalendarDays],
-    ["timesheets", "Timesheets", BarChart3],
-    ["projects", "Projects", BriefcaseBusiness],
+    ["timesheets", "Timesheets", Timer],
+    ["projects", "Projects", FolderKanban],
     ["boards", "Kanban Boards", LayoutGrid],
-    ["tasks", "Tasks", CheckSquare2],
+    ["tasks", "Tasks", ListChecks],
     ["tickets", "Tickets", TicketCheck],
   ]},
-  { title: "LEARNING", items: [
+  { title: "Learning", items: [
     ["courses", "Courses", GraduationCap],
-    ["learning-paths", "Learning Paths", BarChart3],
-    ["assignments", "Assignments", CheckSquare2],
-    ["certificates", "Certificates", BarChart3],
+    ["learning-paths", "Learning Paths", Route],
+    ["assignments", "Assignments", ClipboardList],
+    ["certificates", "Certificates", Award],
   ]},
-  { title: "COLLABORATION", items: [
+  { title: "Collaboration", items: [
     ["meetings", "Meetings", Video],
-    ["recordings", "Meeting Recordings", Video],
-    ["discussions", "Team Discussions", Users],
+    ["recordings", "Meeting Recordings", FileText],
+    ["discussions", "Team Discussions", UsersRound],
   ]},
-  { title: "GROWTH", items: [
-    ["skills", "Skills", BarChart3],
-    ["levels", "Employee Levels", BarChart3],
-    ["goals", "Goals", CheckSquare2],
-    ["reviews", "Performance Reviews", CheckSquare2],
+  { title: "Growth", items: [
+    ["skills", "Skills", Sparkles],
+    ["levels", "Employee Levels", TrendingUp],
+    ["goals", "Goals", Target],
+    ["reviews", "Performance Reviews", ClipboardList],
   ]},
-  { title: "INTELLIGENCE", items: [
-    ["assistant", "AI Assistant", CircleGauge],
+  { title: "Intelligence", items: [
+    ["assistant", "AI Assistant", Sparkles],
     ["automations", "Automations", Settings2],
-    ["reports", "Reports", BarChart3],
+    ["reports", "Reports", FileText],
     ["analytics", "Analytics", BarChart3],
   ]},
-  { title: "ADMINISTRATION", items: [
+  { title: "Administration", items: [
     ["settings", "Products & Policies", Settings2],
     ["roles", "Roles and Permissions", Users],
-    ["integrations", "Integrations", Settings2],
+    ["integrations", "Integrations", Link2],
     ["billing", "Subscription and Billing", BriefcaseBusiness],
   ]},
 ] as const;
 
 export default function AppShell() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem(SIDEBAR_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [navQuery, setNavQuery] = useState("");
+  const navSearchRef = useRef<HTMLInputElement>(null);
   const [workspaceName, setWorkspaceName] = useState("Personal workspace");
   const [organizations, setOrganizations] = useState<Array<{ id: string; name: string }>>([]);
   const [workspaceError, setWorkspaceError] = useState("");
@@ -117,6 +145,28 @@ export default function AppShell() {
       document.head.append(robots);
     }
     robots.content = "noindex,nofollow";
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0");
+    } catch {
+      // Non-fatal: collapse simply will not persist.
+    }
+  }, [collapsed]);
+
+  // Cmd/Ctrl + K focuses the sidebar nav search.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (window.innerWidth < 1024) setMobileOpen(true);
+        setCollapsed(false);
+        window.requestAnimationFrame(() => navSearchRef.current?.focus());
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const loadSettings = useCallback(async (id: string, token: string) => {
@@ -199,11 +249,13 @@ export default function AppShell() {
     navigate("/sign-in", { replace: true });
   }
 
+  const query = navQuery.trim().toLowerCase();
   const visibleSections = sections.map((section) => ({
     ...section,
-    items: section.items.filter(([path]) => {
+    items: section.items.filter(([path, label]) => {
       const product = products.find((entry) => entry.routes.some((route) => route === path));
-      return !product || settings.products[product.id];
+      const enabled = !product || settings.products[product.id];
+      return enabled && (!query || label.toLowerCase().includes(query));
     }),
   })).filter((section) => section.items.length > 0);
 
@@ -229,28 +281,61 @@ export default function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#111827]">
+    <div className="app-shell min-h-screen bg-canvas font-sans text-ink">
       {mobileOpen && (
-        <button aria-label="Close navigation" className="fixed inset-0 z-40 bg-black/20 lg:hidden" onClick={() => setMobileOpen(false)} />
+        <button aria-label="Close navigation" className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#E5E7EB] bg-white transition-all duration-300 ${collapsed ? "w-[76px]" : "w-[260px]"} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-        <div className="flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#0F766E] text-sm font-bold text-white">W</div>
-            {!collapsed && <span className="font-semibold tracking-tight text-[#111827]">Workspace</span>}
+
+      {/* ── Left sidebar: brand, workspace, search, nav, theme, account ── */}
+      <aside className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-surface transition-all duration-300 ${collapsed ? "w-[76px]" : "w-[264px]"} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
+        {/* Brand */}
+        <div className={`flex h-16 items-center gap-2 px-3 ${collapsed ? "justify-center" : "justify-between"}`}>
+          <div className="flex min-w-0 items-center gap-2.5 overflow-hidden">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-primary font-display text-lg font-bold leading-none text-white shadow-sm dark:text-[#14121F]">W</span>
+            {!collapsed && (
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-[15px] font-bold tracking-tight text-ink">Workspace</span>
+                <span className="block truncate text-[11px] text-faint">Learning hub</span>
+              </span>
+            )}
           </div>
-          <button className="hidden lg:block p-2 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#0F766E] transition-colors" onClick={() => setCollapsed((v) => !v)} aria-label="Collapse sidebar">
-            <Menu size={18} />
+          <button
+            className="hidden h-8 w-8 shrink-0 place-items-center rounded-lg text-sub transition-colors hover:bg-raised hover:text-ink lg:grid"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {collapsed ? <ChevronsRight size={17} /> : <ChevronsLeft size={17} />}
           </button>
-          <button className="lg:hidden p-2 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280]" onClick={() => setMobileOpen(false)} aria-label="Close sidebar">
+          <button className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sub transition-colors hover:bg-raised hover:text-ink lg:hidden" onClick={() => setMobileOpen(false)} aria-label="Close sidebar">
             <X size={18} />
           </button>
         </div>
-        <div className="mx-4 mb-5">
-          {organizations.length > 1 && !collapsed ? (
-            <label className="block">
+
+        {/* Workspace switcher */}
+        <div className="px-3 pt-1">
+          {collapsed ? (
+            <div className="flex justify-center" title={workspaceName}>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-sm font-bold text-primary">
+                {workspaceName.charAt(0).toUpperCase()}
+              </span>
+            </div>
+          ) : organizations.length > 1 ? (
+            <label className="relative flex cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-raised/60 px-2.5 py-2 transition-colors hover:bg-raised">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-sm font-bold text-primary">
+                {workspaceName.charAt(0).toUpperCase()}
+              </span>
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[10px] font-semibold uppercase tracking-wide text-faint">Workspace</span>
+                <span className="block truncate text-sm font-semibold text-ink">{workspaceName}</span>
+              </span>
+              <ChevronsRight size={15} className="shrink-0 rotate-90 text-faint" />
               <span className="sr-only">Switch workspace</span>
-              <select value={organizationId ?? ""} onChange={(e) => void switchWorkspace(e.target.value)} className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-1 focus:ring-[#0F766E]">
+              <select
+                value={organizationId ?? ""}
+                onChange={(e) => void switchWorkspace(e.target.value)}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              >
                 <option value="" disabled>Choose workspace</option>
                 {organizations.map((organization) => (
                   <option key={organization.id} value={organization.id}>{organization.name}</option>
@@ -258,62 +343,148 @@ export default function AppShell() {
               </select>
             </label>
           ) : (
-            <div className={`flex h-10 items-center rounded-lg border border-[#E5E7EB] px-3 text-sm ${collapsed ? "justify-center" : "justify-between"}`}>
-              {!collapsed && (
-                <>
-                  <span className="block text-[10px] font-medium text-[#6B7280] uppercase tracking-wider">Workspace</span>
-                  <strong className="block max-w-[170px] truncate text-[#111827]">{workspaceName}</strong>
-                </>
-              )}
+            <div className="flex items-center gap-2.5 rounded-xl border border-line bg-raised/60 px-2.5 py-2">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-sm font-bold text-primary">
+                {workspaceName.charAt(0).toUpperCase()}
+              </span>
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[10px] font-semibold uppercase tracking-wide text-faint">Workspace</span>
+                <span className="block truncate text-sm font-semibold text-ink">{workspaceName}</span>
+              </span>
             </div>
           )}
         </div>
-        <nav className="flex-1 overflow-y-auto px-4 pb-6">
+
+        {/* Nav search (was in the top header) */}
+        {!collapsed && (
+          <div className="px-3 pt-3">
+            <div className="relative">
+              <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
+              <input
+                ref={navSearchRef}
+                value={navQuery}
+                onChange={(e) => setNavQuery(e.target.value)}
+                placeholder="Search pages"
+                aria-label="Search pages"
+                className="h-10 w-full rounded-xl border border-line bg-canvas py-2 pl-9 pr-11 text-sm text-ink shadow-sm transition-colors placeholder:text-faint focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              {!navQuery && (
+                <kbd className="pointer-events-none absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5 rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] font-medium text-faint">
+                  ⌘K
+                </kbd>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Navigation */}
+        <nav className={`nice-scroll flex-1 overflow-y-auto pb-4 ${collapsed ? "px-3" : "px-3"} pt-4`} aria-label="Workspace">
+          {visibleSections.length === 0 && query && (
+            <p className="px-2 py-3 text-sm text-faint">No pages match “{navQuery.trim()}”.</p>
+          )}
           {visibleSections.map((section) => (
-            <div className="mb-5" key={section.title}>
-              {!collapsed && <p className="mb-2 px-1 text-[10px] font-bold tracking-wider text-[#9CA3AF] uppercase">{section.title}</p>}
+            <div className="mb-4" key={section.title}>
+              {!collapsed && <p className="mb-1.5 px-2 text-xs font-semibold text-faint">{section.title}</p>}
+              {collapsed && <div className="mx-4 mb-3 h-px bg-line" aria-hidden="true" />}
               {section.items.map(([path, label, Icon]) => (
-                <NavLink key={path} to={`/${path}`} onClick={() => setMobileOpen(false)} className={({ isActive }) => `mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? "bg-[#ECFDF5] font-medium text-[#0F766E]" : "text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"} ${collapsed ? "justify-center" : ""}`} title={collapsed ? label : undefined}>
-                  <div className="h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[#0F766E]/10 text-[#0F766E]">
-                    <Icon size={16} />
-                  </div>
-                  {!collapsed && <span>{label}</span>}
+                <NavLink
+                  key={path}
+                  to={`/${path}`}
+                  onClick={() => setMobileOpen(false)}
+                  title={collapsed ? label : undefined}
+                  className={({ isActive }) =>
+                    `group mb-0.5 flex items-center rounded-xl py-1.5 text-sm transition-colors ${
+                      collapsed ? "justify-center px-0" : "gap-2.5 px-2"
+                    } ${
+                      isActive
+                        ? "bg-primary-soft font-semibold text-primary"
+                        : "font-medium text-sub hover:bg-raised hover:text-ink"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
+                        isActive
+                          ? "bg-primary text-white shadow-sm dark:text-[#14121F]"
+                          : "bg-raised2 text-sub group-hover:text-primary"
+                      }`}>
+                        <Icon size={16} />
+                      </span>
+                      {!collapsed && <span className="truncate">{label}</span>}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </div>
           ))}
         </nav>
-        <div className="px-4 pb-8 border-t border-[#F3F4F6]">
-          <button onClick={() => void signOut()} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#DC2626] hover:bg-[#FEF2F2] transition-colors">
-            <LogOut size={16} className="shrink-0" />
-            <span>Sign out</span>
-          </button>
+
+        {/* Footer: theme, account, sign out (were in the top header / bottom of the old sidebar) */}
+        <div className={`border-t border-line ${collapsed ? "px-3 py-3" : "px-3 py-4"}`}>
+          {collapsed ? (
+            <div className="flex flex-col items-center gap-2">
+              <ThemeToggle collapsed />
+              <Avatar src="" alt={currentUser.name} className="border-transparent bg-primary-soft font-bold text-primary" />
+              <button
+                onClick={() => void signOut()}
+                className="grid h-10 w-10 place-items-center rounded-xl text-sub transition-colors hover:bg-red-500/10 hover:text-red-500"
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogOut size={18} className="shrink-0" />
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <ThemeToggle />
+              <div className="flex items-center gap-2.5 px-1">
+                <Avatar src="" alt={currentUser.name} className="border-transparent bg-primary-soft font-bold text-primary" />
+                <div className="min-w-0 flex-1 leading-tight">
+                  <p className="truncate text-sm font-semibold text-ink">{currentUser.name}</p>
+                  <p className="flex items-center gap-1.5 text-[11px] text-faint">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    Online
+                  </p>
+                </div>
+                <button
+                  onClick={() => void signOut()}
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-sub transition-colors hover:bg-red-500/10 hover:text-red-500"
+                  aria-label="Sign out"
+                  title="Sign out"
+                >
+                  <LogOut size={17} className="shrink-0" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </aside>
-      <main className={`min-h-screen transition-all duration-300 ${collapsed ? "lg:pl-[76px]" : "lg:pl-[260px]"}`}>
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E5E7EB] bg-white/80 px-4 backdrop-blur-md md:px-7">
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden p-2 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280]" onClick={() => setMobileOpen(true)} aria-label="Open navigation">
-              <Menu size={20} />
+
+      {/* ── Content. No top header on desktop; a slim bar only on mobile so the drawer can be opened. ── */}
+      <main className={`min-h-screen transition-[padding] duration-300 ${collapsed ? "lg:pl-[76px]" : "lg:pl-[264px]"}`}>
+        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-canvas/85 px-4 py-2.5 backdrop-blur-md lg:hidden">
+          <div className="flex items-center gap-2.5">
+            <button className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-sub shadow-sm" onClick={() => setMobileOpen(true)} aria-label="Open navigation">
+              <Menu size={19} />
             </button>
-            <div className="hidden sm:flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAF9] px-3 py-2 text-sm text-[#6B7280]">
-              <Search size={16} className="shrink-0" />
-              <span className="shrink-0">Search workspace</span>
-              <kbd className="ml-auto text-xs text-[#9CA3AF]">⌘ K</kbd>
-            </div>
+            <span className="flex items-center gap-2">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-display text-base font-bold text-white dark:text-[#14121F]">W</span>
+              <span className="text-[15px] font-bold tracking-tight text-ink">Workspace</span>
+            </span>
           </div>
-          <div className="flex items-center gap-3">
-            <Badge variant="secondary">Online</Badge>
-            <Avatar src="" alt="User" />
-          </div>
-        </header>
-        {workspaceError && (
-          <p role="alert" className="mx-4 mt-4 flex items-center gap-3 rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] md:mx-7">
-            <AlertCircle size={16} />
-            {workspaceError}
-          </p>
-        )}
-        <div className="p-4 md:p-7"><Outlet /></div>
+          <ThemeToggle collapsed />
+        </div>
+
+        <div className="mx-auto w-full max-w-[1180px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          {workspaceError && (
+            <p role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+              <AlertCircle size={17} className="mt-0.5 shrink-0" />
+              <span>{workspaceError}</span>
+            </p>
+          )}
+          <Outlet />
+        </div>
       </main>
 
       {/* Floating Chat Button */}
@@ -322,11 +493,11 @@ export default function AppShell() {
       {/* Chat Window */}
       {isChatOpen && (
         <div className="fixed inset-0 z-50 flex flex-col lg:flex-row">
-          <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setIsChatOpen(false)} />
-          <div className="absolute inset-y-0 right-0 z-50 w-full lg:w-[600px] lg:relative lg:static bg-white shadow-large flex flex-col transition-all duration-300">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E7EB] bg-white">
-              <h2 className="text-sm font-semibold text-[#111827]">Workspace Chat</h2>
-              <button onClick={() => setIsChatOpen(false)} className="h-8 w-8 rounded-lg hover:bg-[#F3F4F6] text-[#6B7280] flex items-center justify-center">
+          <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setIsChatOpen(false)} />
+          <div className="absolute inset-y-0 right-0 z-50 flex w-full flex-col bg-surface shadow-large lg:relative lg:static lg:w-[640px]">
+            <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-3">
+              <h2 className="text-sm font-semibold text-ink">Workspace Chat</h2>
+              <button onClick={() => setIsChatOpen(false)} aria-label="Close chat" className="grid h-8 w-8 place-items-center rounded-lg text-sub transition-colors hover:bg-raised hover:text-ink">
                 <X size={18} />
               </button>
             </div>

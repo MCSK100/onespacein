@@ -85,71 +85,72 @@ export default function EmployeesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium tracking-wider text-[#9CA3AF] uppercase">People / Employees</p>
-          <h1 className="mt-1 text-2xl font-semibold text-[#111827] tracking-tight">Employees</h1>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-faint">People / Employees</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">Employees</h1>
         </div>
-        <Button onClick={() => setOpen(true)} className="px-8">
-          <Plus size={16} className="mr-2" /> Add employee
+        <Button onClick={() => setOpen(true)} className="shrink-0 px-4 sm:self-center">
+          <Plus size={16} /> Add employee
         </Button>
       </div>
 
       {error && (
-        <Card className="border-[#FCA5A5] bg-[#FEF2F2]">
-          <p className="text-sm text-[#991B1B]">{error}</p>
+        <Card padding="p-4" className="border-red-200 bg-red-50 dark:border-red-500/30 dark:bg-red-500/10">
+          <p className="text-sm font-medium text-red-700 dark:text-red-300">{error}</p>
         </Card>
       )}
 
-      <Card>
-        <div className="flex items-center gap-3 mb-5">
-          <div className="flex h-10 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#6B7280] focus-within:ring-1 focus-within:ring-[#0F766E] focus-within:border-[#0F766E]">
-            <Search size={15} className="shrink-0" />
+      <Card padding="p-0" className="overflow-hidden">
+        <div className="border-b border-line p-4">
+          <div className="relative w-full max-w-xs">
+            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search employees"
-              className="w-48 bg-transparent outline-none text-sm text-[#111827]"
+              aria-label="Search employees"
+              className="h-10 w-full rounded-xl border border-line bg-canvas py-2 pl-9 pr-3 text-sm text-ink shadow-sm transition-colors placeholder:text-faint focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             />
           </div>
         </div>
 
         {loading ? (
-          <div className="h-64 flex items-center justify-center text-sm text-[#6B7280]">Loading employees…</div>
+          <div className="flex h-64 items-center justify-center text-sm text-sub">Loading employees…</div>
         ) : error ? (
-          <div className="h-64 flex items-center justify-center px-6 text-center text-sm text-[#6B7280]">{error}</div>
+          <div className="flex h-64 items-center justify-center px-6 text-center text-sm text-sub">{error}</div>
         ) : filtered.length === 0 ? (
           <EmptyState title="No employees yet" description="Add the first employee to this workspace." icon={Users} />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E7EB] text-xs font-medium text-[#6B7280] uppercase tracking-wider">
+          <div className="nice-scroll overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="border-b border-line bg-raised/60 text-xs font-semibold text-sub">
                 <tr>
-                  <th className="px-5 py-4">Employee</th>
-                  <th className="px-5 py-4">Code</th>
-                  <th className="px-5 py-4">Status</th>
-                  <th className="px-5 py-4">Type</th>
+                  <th className="px-5 py-3.5">Employee</th>
+                  <th className="px-5 py-3.5">Code</th>
+                  <th className="px-5 py-3.5">Status</th>
+                  <th className="px-5 py-3.5">Type</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((employee) => (
-                  <tr key={employee.id} className="border-b border-[#F3F4F6] hover:bg-[#F9FAFB] transition-colors">
-                    <td className="px-5 py-4">
+                  <tr key={employee.id} className="border-b border-line/70 transition-colors last:border-0 hover:bg-raised/60">
+                    <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
-                        <div className="flex shrink-0 rounded-full border border-[#E5E7EB] bg-[#E5E7EB] text-[#6B7280] font-medium items-center justify-center h-8 w-8 text-xs">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
                           {employee.name.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                          <p className="font-medium text-[#111827]">{employee.name}</p>
-                          <p className="text-xs text-[#6B7280]">{employee.email ?? "No email"}</p>
-                        </div>
+                        </span>
+                        <span className="min-w-0 leading-tight">
+                          <span className="block truncate font-semibold text-ink">{employee.name}</span>
+                          <span className="mt-0.5 block truncate text-xs text-sub">{employee.email ?? "No email"}</span>
+                        </span>
                       </div>
                     </td>
-                    <td className="px-5 py-4 font-mono text-xs text-[#6B7280]">{employee.employee_code}</td>
-                    <td className="px-5 py-4">
-                      <Badge variant="success" className="text-xs">{employee.employment_status}</Badge>
+                    <td className="px-5 py-3.5 font-mono text-xs text-sub">{employee.employee_code}</td>
+                    <td className="px-5 py-3.5">
+                      <Badge variant="success" className="text-xs capitalize">{employee.employment_status}</Badge>
                     </td>
-                    <td className="px-5 py-4 text-xs text-[#6B7280] capitalize">{employee.employment_type.replace("_", " ")}</td>
+                    <td className="px-5 py-3.5 text-xs capitalize text-sub">{employee.employment_type.replace("_", " ")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -159,27 +160,27 @@ export default function EmployeesPage() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/20 p-4">
-          <Card className="w-full max-w-md p-6 shadow-lg">
-            <form onSubmit={createEmployee} className="space-y-4">
-              <h2 className="text-lg font-semibold text-[#111827]">Add employee</h2>
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/40 p-4 backdrop-blur-[2px]" onClick={() => setOpen(false)}>
+          <Card className="w-full max-w-md shadow-large" >
+            <form onSubmit={createEmployee} className="space-y-4" onClick={(e) => e.stopPropagation()}>
+              <h2 className="text-lg font-bold tracking-tight text-ink">Add employee</h2>
               <div className="space-y-2">
-                <label className="text-xs font-medium text-[#111827]">Full name</label>
-                <Input required value={name} onChange={(e) => setName(e.target.value)} />
+                <label htmlFor="employee-name" className="text-sm font-medium text-ink">Full name</label>
+                <Input id="employee-name" required value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-medium text-[#111827]">Email</label>
-                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <label htmlFor="employee-email" className="text-sm font-medium text-ink">Email</label>
+                <Input id="employee-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-medium text-[#111827]">Employee code</label>
-                <Input required value={employeeCode} onChange={(e) => setEmployeeCode(e.target.value)} />
+                <label htmlFor="employee-code" className="text-sm font-medium text-ink">Employee code</label>
+                <Input id="employee-code" required value={employeeCode} onChange={(e) => setEmployeeCode(e.target.value)} />
               </div>
               <div className="flex justify-end gap-3 pt-4">
-                <button type="button" onClick={() => setOpen(false)} className="px-4 py-2 rounded-lg text-sm font-medium text-[#6B7280] hover:bg-[#F3F4F6] transition-colors">
+                <button type="button" onClick={() => setOpen(false)} className="h-10 rounded-xl px-4 text-sm font-semibold text-sub transition-colors hover:bg-raised hover:text-ink">
                   Cancel
                 </button>
-                <Button type="submit" className="px-6">Create employee</Button>
+                <Button type="submit" className="px-5">Create employee</Button>
               </div>
             </form>
           </Card>

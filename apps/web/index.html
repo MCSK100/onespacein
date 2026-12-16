@@ -4,12 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
+    <!--
+      Adobe Fonts (Typekit): set VITE_ADOBE_FONTS_KIT_ID to your kit ID and
+      main.tsx loads https://use.typekit.net/<id>.css. Until then the same
+      Adobe families (Source Sans 3 / Source Serif 4) load from Google Fonts.
+    -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Apply the saved theme before first paint to avoid a light flash. -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("worksphere-theme") || "system";
+          if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
+          var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.themeMode = mode;
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <meta name="description" content="Workspace software for growing teams. People, projects, learning and policies in one workspace you set up yourself. Starter is free." />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
